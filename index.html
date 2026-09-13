@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSEE Lucky Draw</title>
+<style>
+  :root{
+    --red:#E2231A;
+    --red-dark:#a3160f;
+    --white:#ffffff;
+    --bg:#140505;
+    --bg2:#2a0b0b;
+    --card-bg:#ffffff;
+    --card-text:#1a1a1a;
+    --text:#f5f5f5;
+    --muted:#c9b8b8;
+    --border:#3a1717;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; margin:0; }
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(ellipse at top, var(--bg2) 0%, var(--bg) 70%);
+    color: var(--text);
+    min-height:100vh;
+  }
+  #app{ display:flex; flex-direction:column; min-height:100vh; }
+
+  .topbar{
+    display:flex; align-items:center; gap:1rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(0,0,0,0.35);
+    border-bottom: 2px solid var(--red);
+  }
+  .topbar .logo{ height:36px; }
+  .topbar-title{ font-weight:700; font-size:1.1rem; letter-spacing:0.03em; }
+
+  .screen{ flex:1; display:flex; flex-direction:column; align-items:center; padding:2rem 1.25rem; gap:1.25rem; }
+  .stage{ justify-content:center; text-align:center; }
+
+  h1{ margin:0; }
+  .prize-title{ font-size:2.4rem; color:var(--white); text-shadow:0 0 18px rgba(226,35,26,0.7); }
+  .round-order{ color:var(--muted); font-size:1rem; letter-spacing:0.08em; text-transform:uppercase; }
+  .prize-image{ max-height:220px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.5); }
+  .prize-desc{ font-size:1.2rem; color:var(--white); }
+  .slots-info{ color:var(--muted); }
+
+  .card{
+    background:var(--card-bg); color:var(--card-text);
+    border-radius:12px; padding:1.25rem 1.5rem; width:100%; max-width:760px;
+    box-shadow:0 6px 24px rgba(0,0,0,0.35); text-align:left;
+  }
+  .card h2{ margin-top:0; font-size:1.1rem; border-bottom:2px solid var(--red); padding-bottom:0.4rem; }
+  .hint{ color:#555; font-size:0.9rem; margin-top:-0.5rem; }
+  .setup{ width:100%; max-width:820px; margin:0 auto; align-items:stretch; }
+  .setup h1{ text-align:center; }
+
+  input[type="text"], input[type="number"]{
+    font-size:0.95rem; padding:0.4rem 0.5rem; border:1px solid #ccc; border-radius:6px; width:100%;
+  }
+  table.round-config{ width:100%; border-collapse:collapse; margin-top:0.75rem; }
+  table.round-config th, table.round-config td{ padding:0.4rem; vertical-align:middle; }
+  table.round-config th{ text-align:left; font-size:0.8rem; color:#666; text-transform:uppercase; }
+  .thumb{ height:36px; border-radius:4px; margin-left:0.4rem; vertical-align:middle; }
+
+  button{ font-family:inherit; cursor:pointer; border-radius:8px; font-weight:600; }
+  .btn-primary{
+    background:var(--red); color:var(--white); border:none; padding:0.7rem 1.4rem; font-size:1rem;
+  }
+  .btn-primary:hover{ background:var(--red-dark); }
+  .btn-primary:disabled{ background:#7a7a7a; cursor:not-allowed; }
+  .btn-large{ font-size:1.3rem; padding:1rem 2.2rem; }
+  .btn-ghost{
+    background:transparent; color:var(--white); border:1.5px solid var(--muted); padding:0.55rem 1.1rem; font-size:0.9rem;
+  }
+  .btn-ghost:hover{ border-color:var(--white); }
+  .btn-ghost:disabled{ opacity:0.4; cursor:not-allowed; }
+  .card .btn-ghost{ color:#333; border-color:#999; }
+
+  .action-row{ display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .top-row{ display:flex; justify-content:space-between; width:100%; max-width:900px; }
+
+  .draw-center{ display:flex; flex-direction:column; align-items:center; gap:1rem; min-height:220px; justify-content:center; }
+  .roll-display{
+    font-family:"Consolas","Courier New",monospace; font-size:5rem; font-weight:800;
+    letter-spacing:0.12em; color:var(--white);
+  }
+  .rolling{ animation: glitchFlicker 0.12s infinite; text-shadow:3px 0 var(--red), -3px 0 rgba(255,255,255,0.6); }
+  @keyframes glitchFlicker{
+    0%,100%{ transform:translate(0,0); opacity:1; }
+    20%{ transform:translate(-3px,2px); opacity:0.85; }
+    40%{ transform:translate(3px,-2px); opacity:0.9; }
+    60%{ transform:translate(-2px,-2px); opacity:0.85; }
+    80%{ transform:translate(2px,2px); opacity:0.95; }
+  }
+  .skeleton{
+    height:1.4rem; border-radius:8px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.22) 37%, rgba(255,255,255,0.08) 63%);
+    background-size:400px 100%; animation:shimmer 1.2s infinite linear;
+  }
+  @keyframes shimmer{ 0%{ background-position:-400px 0; } 100%{ background-position:400px 0; } }
+
+  .candidate-name{ font-size:1.8rem; font-weight:700; }
+  .candidate-dept{ color:var(--muted); font-size:1.1rem; }
+  .winner-banner{ font-size:1.6rem; color:var(--red); font-weight:800; text-shadow:0 0 20px rgba(226,35,26,0.9); animation:pulse 0.8s infinite alternate; }
+  @keyframes pulse{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
+
+  .winners-so-far{ color:var(--muted); max-width:700px; }
+  .winner-list{ list-style:none; padding:0; margin:0; max-width:600px; width:100%; }
+  .winner-list li{ padding:0.5rem 0.75rem; background:rgba(255,255,255,0.06); border-radius:8px; margin-bottom:0.4rem; text-align:left; }
+  .winner-list li .wid{ font-family:monospace; color:var(--red); margin-right:0.6rem; }
+  .winner-list li .wdept{ color:var(--muted); }
+  .muted{ color:var(--muted); }
+
+  .stats-bar{ color:var(--muted); font-size:0.85rem; margin-top:1rem; }
+  .error{ color:#ff6b6b; font-weight:600; }
+  .warning{ color:#ffb020; font-weight:600; }
+  .success{ color:#5fd97a; font-weight:600; }
+
+  .final-round-block{ width:100%; max-width:600px; margin-bottom:0.75rem; }
+
+  @media (max-width:600px){
+    .roll-display{ font-size:3rem; }
+    .prize-title{ font-size:1.7rem; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  // ============================================================
+  // CONFIG — tweak these for a different event/theme without
+  // touching the logic below.
+  // ============================================================
+  const CONFIG = {
+    brand: {
+      logo: 'assets/logo-insee-compressed.jpg',
+    },
+    animation: {
+      rollDurationMs: 2500,   // total time the digits spin before revealing
+      tickIntervalMs: 70,     // how often the glitching digits change
+    },
+    sound: {
+      enabled: true,          // host can toggle this on the setup screen
+      volume: 0.6,            // 0..1, host-adjustable
+    },
+  };
+
+  const DEFAULT_ROUNDS = [
+    { label: '5th Prize', slots: 5, desc: 'Apple AirPods Pro', prizeImage: 'assets/Apple-AirPods-Pro-2nd-gen-hero-5th.jpg' },
+    { label: '4th Prize', slots: 4, desc: 'Apple iPad Mini', prizeImage: 'assets/Apple-ipad_mini_4th.webp' },
+    { label: '3rd Prize', slots: 3, desc: 'Samsung QLED 4K Smart TV 65"', prizeImage: 'assets/samsung-smart-tivi-qled-65-inch-4k-3rd.webp' },
+    { label: '2nd Prize', slots: 2, desc: 'Samsung 2-Door Fridge Inverter 448L', prizeImage: 'assets/samsung-double-doors-fridge-Inverter-488L-2nd.webp' },
+    { label: '1st Prize (Grand Prize)', slots: 1, desc: 'Apple iPhone 18 Pro Max', prizeImage: 'assets/Apple-iPhone-18-Pro-1st.jpg' },
+  ];
+
+  // Embedded so the demo dataset loads even from a plain double-clicked file:// page
+  // (fetch() against file:// is blocked by browser CORS rules) or a hosted review copy.
+  // Generated from stub-participants-500.csv — see features/003-default-prize-catalogue-and-demo-data.md.
+  const DEFAULT_PARTICIPANTS_CSV = "staffId,fullName,department,claim\r\n196576,Lê Đức An,Information Technology,null\r\n441014,Phạm Đức Linh,Production,null\r\n435568,Bùi Xuân Vân,Production,null\r\n710856,Phan Anh Nhung,Customer Service,null\r\n290972,Nguyễn Thanh Phúc,Customer Service,null\r\n958660,Hồ Ngọc Vân,Administration,null\r\n855689,Vũ Thị Oanh,Administration,null\r\n327423,Hồ Văn Long,Marketing,5th\r\n684329,Ngô Minh Thảo,Operations,null\r\n764706,Huỳnh Hữu Hùng,Engineering,null\r\n654296,Hồ Xuân Lan,Procurement,null\r\n767107,Nguyễn Ngọc Tâm,Customer Service,null\r\n886159,Võ Minh Giang,Finance,null\r\n944568,Đỗ Văn Nhung,Research & Development,null\r\n387954,Võ Văn Thảo,Production,null\r\n287214,Hoàng Hữu Khoa,Logistics,5th\r\n704575,Hoàng Anh Hà,Information Technology,null\r\n283933,Hồ Hữu Giang,Finance,null\r\n703956,Hoàng Hữu Giang,Legal & Compliance,null\r\n390471,Võ Xuân Tú,Information Technology,null\r\n756352,Lê Ngọc Tuấn,Logistics,null\r\n636526,Hồ Thu Nga,Quality Assurance,null\r\n946862,Phan Anh Phương,Customer Service,null\r\n341489,Lý Minh Hiếu,Operations,null\r\n747704,Đỗ Xuân Thắng,Research & Development,null\r\n655302,Nguyễn Anh Khánh,Engineering,null\r\n721448,Hoàng Minh Hoa,Research & Development,null\r\n519028,Bùi Văn Huy,Customer Service,4th\r\n473542,Dương Minh Linh,Information Technology,null\r\n170760,Huỳnh Thu Mai,Sales,null\r\n942735,Bùi Hồng Lan,Engineering,null\r\n272297,Vũ Thu Bình,Production,null\r\n471894,Nguyễn Minh Nhung,Customer Service,null\r\n951576,Phan Hồng Sơn,Customer Service,null\r\n203910,Ngô Hữu Trang,Human Resources,null\r\n634709,Đỗ Minh Đạt,Operations,null\r\n630341,Lý Hữu Tuấn,Logistics,null\r\n484900,Phạm Kim Quyên,Engineering,null\r\n346019,Trần Ngọc Mạnh,Procurement,null\r\n614708,Đặng Minh Lan,Administration,null\r\n459438,Huỳnh Xuân Khánh,Quality Assurance,null\r\n163635,Nguyễn Kim Quang,Operations,null\r\n176459,Đỗ Thị Thủy,Information Technology,null\r\n884969,Hồ Xuân Yến,Administration,null\r\n381583,Đỗ Đức Mai,Human Resources,null\r\n721821,Phạm Minh Lan,Finance,null\r\n913318,Hoàng Ngọc Kiên,Logistics,null\r\n146613,Phan Minh An,Logistics,null\r\n300048,Lê Ngọc Phong,Marketing,null\r\n283247,Hoàng Xuân Quyên,Marketing,null\r\n299381,Huỳnh Văn Em,Administration,null\r\n971239,Bùi Kim Vy,Administration,null\r\n679587,Trần Thu Phong,Research & Development,null\r\n506062,Đặng Hồng Sơn,Legal & Compliance,null\r\n262814,Vũ Ngọc Long,Sales,null\r\n665786,Hoàng Đức Thảo,Human Resources,null\r\n545291,Phạm Anh Trung,Quality Assurance,null\r\n957378,Lý Ngọc Việt,Quality Assurance,null\r\n329084,Lê Anh Nam,Research & Development,null\r\n897699,Đặng Ngọc Thịnh,Information Technology,null\r\n508189,Hoàng Thanh Nam,Logistics,null\r\n751433,Võ Thị Long,Logistics,null\r\n823448,Nguyễn Kim Phong,Marketing,null\r\n170269,Đặng Xuân Trung,Research & Development,null\r\n615839,Đỗ Văn Trung,Finance,null\r\n758152,Võ Xuân Thắng,Finance,null\r\n785730,Lý Ngọc Em,Human Resources,null\r\n111900,Hồ Ngọc Hằng,Marketing,null\r\n244082,Phan Hữu Khoa,Legal & Compliance,null\r\n987221,Phan Đức Mai,Customer Service,null\r\n205668,Vũ Minh Long,Operations,null\r\n744209,Phan Ngọc Thủy,Quality Assurance,null\r\n694628,Bùi Ngọc Phong,Engineering,null\r\n525865,Huỳnh Anh Lan,Administration,null\r\n846064,Vũ Đức Tuấn,Finance,null\r\n224682,Dương Kim Dũng,Human Resources,null\r\n487366,Phạm Văn Cường,Engineering,null\r\n652371,Lê Hồng Hoa,Research & Development,null\r\n688533,Lý Kim Quân,Operations,null\r\n946976,Ngô Đức Bình,Customer Service,null\r\n643477,Trần Hồng Mai,Production,null\r\n902862,Đỗ Hồng Kiên,Operations,null\r\n870801,Võ Thanh Dũng,Sales,null\r\n455089,Lý Thị Trung,Finance,null\r\n328277,Đặng Thị Hằng,Procurement,null\r\n551257,Đặng Thị Hiếu,Engineering,null\r\n400902,Đặng Đức Hải,Logistics,null\r\n594311,Võ Đức Sơn,Research & Development,null\r\n173008,Ngô Thu Thủy,Legal & Compliance,null\r\n927177,Đặng Đức Thịnh,Finance,null\r\n251103,Phạm Thu Sơn,Research & Development,null\r\n184536,Hồ Đức Cường,Information Technology,null\r\n554141,Đặng Hồng Vy,Administration,null\r\n665932,Trần Anh Nam,Finance,null\r\n912087,Lê Xuân Phúc,Production,null\r\n800257,Hoàng Đức Trí,Information Technology,null\r\n901791,Huỳnh Thị Em,Quality Assurance,null\r\n370168,Phạm Anh Vân,Legal & Compliance,null\r\n838901,Vũ Văn Trí,Quality Assurance,null\r\n201492,Đỗ Hồng Sơn,Marketing,null\r\n292139,Nguyễn Thu Việt,Research & Development,null\r\n975374,Lý Hồng Giang,Operations,null\r\n225579,Đỗ Văn Dũng,Administration,null\r\n700004,Đặng Anh Yến,Sales,null\r\n427132,Ngô Văn Long,Legal & Compliance,null\r\n833465,Vũ Ngọc Quang,Logistics,null\r\n718879,Dương Hồng Khoa,Customer Service,null\r\n871101,Phan Hồng Nhi,Engineering,null\r\n968494,Dương Thu Nam,Information Technology,null\r\n414202,Trần Đức Nga,Customer Service,null\r\n796257,Ngô Minh Linh,Finance,null\r\n819511,Phạm Ngọc Hiếu,Sales,null\r\n654199,Dương Minh Việt,Engineering,null\r\n615635,Nguyễn Đức Khoa,Legal & Compliance,null\r\n782742,Đỗ Hữu Vân,Marketing,null\r\n411681,Lý Minh Nam,Finance,null\r\n770378,Vũ Anh Loan,Procurement,null\r\n630112,Võ Văn Giang,Human Resources,null\r\n590443,Lý Xuân Sơn,Quality Assurance,null\r\n987149,Dương Đức My,Finance,null\r\n969022,Phan Thu Giang,Information Technology,null\r\n961491,Huỳnh Anh Quyên,Finance,5th\r\n409908,Phan Anh Phúc,Sales,null\r\n259185,Đỗ Hồng Phúc,Sales,null\r\n970595,Lý Hồng An,Quality Assurance,null\r\n742656,Ngô Hữu Khoa,Production,null\r\n691125,Hồ Kim Hoa,Marketing,null\r\n697868,Phạm Anh Thảo,Research & Development,null\r\n548554,Phạm Hữu Oanh,Quality Assurance,null\r\n103656,Võ Kim My,Research & Development,null\r\n325510,Vũ Kim Việt,Administration,null\r\n812629,Đỗ Minh Thịnh,Human Resources,null\r\n641333,Đặng Xuân Việt,Production,null\r\n840063,Bùi Anh Yến,Research & Development,null\r\n102682,Nguyễn Anh Phương,Research & Development,null\r\n647323,Đỗ Thị Mai,Sales,null\r\n603405,Đỗ Ngọc Tâm,Procurement,null\r\n974569,Ngô Thị Vy,Customer Service,null\r\n345978,Dương Kim Hiếu,Human Resources,null\r\n886930,Lý Thị Hải,Research & Development,null\r\n574444,Nguyễn Thanh Tuấn,Administration,null\r\n361875,Hồ Minh Quân,Logistics,null\r\n738376,Vũ Anh Thủy,Procurement,null\r\n546519,Hoàng Kim Đạt,Legal & Compliance,null\r\n599277,Hồ Xuân Kiên,Sales,null\r\n312419,Phan Hữu Long,Human Resources,null\r\n422920,Dương Xuân Giang,Information Technology,null\r\n657337,Phan Văn Quang,Engineering,null\r\n626851,Lê Kim Cường,Customer Service,null\r\n686598,Huỳnh Minh Đạt,Logistics,null\r\n276652,Đặng Kim Quyên,Information Technology,null\r\n217530,Huỳnh Hữu Việt,Procurement,null\r\n511086,Trần Anh Việt,Administration,null\r\n731616,Ngô Thanh Hoa,Research & Development,null\r\n461995,Phan Thanh Tú,Production,4th\r\n612632,Phan Thu Nhung,Quality Assurance,null\r\n480849,Trần Hồng Khoa,Administration,null\r\n983175,Lý Hồng Quân,Engineering,null\r\n859759,Nguyễn Ngọc Hiếu,Customer Service,null\r\n191483,Đặng Xuân Tú,Customer Service,null\r\n978690,Dương Văn Em,Administration,null\r\n593263,Lý Thu Mạnh,Finance,null\r\n701565,Hoàng Đức Hà,Administration,null\r\n755948,Hoàng Xuân Phong,Finance,null\r\n652009,Dương Minh Loan,Engineering,null\r\n775680,Hoàng Anh Phương,Quality Assurance,null\r\n774683,Lê Xuân Khoa,Engineering,null\r\n619294,Đỗ Minh Phương,Engineering,null\r\n501486,Vũ Xuân An,Procurement,null\r\n843169,Bùi Thu My,Operations,null\r\n661015,Đỗ Hữu Oanh,Information Technology,null\r\n707774,Bùi Kim Giang,Sales,null\r\n204120,Vũ Thu Huy,Legal & Compliance,3rd\r\n804551,Dương Anh Phúc,Finance,null\r\n358518,Phạm Thị Nga,Administration,null\r\n566047,Huỳnh Minh My,Quality Assurance,null\r\n407807,Bùi Hữu Thắng,Quality Assurance,null\r\n656600,Huỳnh Hồng Trí,Legal & Compliance,null\r\n379929,Trần Kim Trí,Sales,null\r\n650505,Hoàng Kim Mai,Sales,null\r\n974509,Vũ Thanh Vân,Customer Service,null\r\n240311,Ngô Minh Quang,Engineering,null\r\n343720,Phạm Thị Nam,Quality Assurance,null\r\n711182,Đặng Xuân Mai,Logistics,null\r\n873132,Bùi Ngọc My,Operations,null\r\n467774,Huỳnh Đức Em,Sales,null\r\n492425,Dương Anh Thủy,Information Technology,null\r\n356181,Vũ Thanh Giang,Human Resources,null\r\n569757,Phạm Thị Thảo,Legal & Compliance,null\r\n107851,Huỳnh Thu Phương,Sales,null\r\n873576,Phạm Hồng Khoa,Engineering,null\r\n676811,Phạm Thanh Thắng,Research & Development,null\r\n515601,Hoàng Minh Vy,Marketing,null\r\n861093,Hoàng Xuân Hằng,Research & Development,null\r\n194042,Nguyễn Anh Cường,Finance,null\r\n389037,Hồ Hữu Phong,Operations,null\r\n358946,Vũ Anh Vân,Logistics,null\r\n687314,Trần Hồng Tú,Human Resources,null\r\n674535,Huỳnh Thanh Hiếu,Production,null\r\n466057,Đỗ Thu Hằng,Customer Service,null\r\n919692,Hoàng Hồng Oanh,Operations,null\r\n500761,Võ Đức Vân,Engineering,null\r\n248242,Phan Thị Mai,Operations,null\r\n877273,Đỗ Đức Nhung,Human Resources,null\r\n343080,Nguyễn Hữu Long,Production,null\r\n155857,Hồ Minh Hoa,Information Technology,null\r\n123611,Đặng Minh Phúc,Operations,null\r\n595000,Phan Đức Hoa,Logistics,null\r\n762646,Huỳnh Minh Thủy,Quality Assurance,null\r\n285099,Lý Thị Nhung,Quality Assurance,null\r\n358394,Lý Hồng Thảo,Production,null\r\n915475,Nguyễn Thị Huy,Finance,null\r\n118516,Bùi Anh Loan,Sales,null\r\n437309,Hồ Văn Hoa,Research & Development,null\r\n788105,Đỗ Kim Nga,Finance,null\r\n254171,Lê Minh Tú,Quality Assurance,null\r\n352432,Phạm Kim Oanh,Sales,null\r\n792389,Dương Anh Nhung,Customer Service,null\r\n405201,Dương Thanh Thắng,Procurement,null\r\n302917,Vũ Anh Trang,Administration,null\r\n546372,Đỗ Thanh Loan,Research & Development,null\r\n765363,Hồ Kim Hiếu,Information Technology,null\r\n687712,Dương Thu Hằng,Operations,null\r\n867488,Huỳnh Đức Dũng,Marketing,null\r\n903254,Võ Thị Yến,Sales,null\r\n992810,Lê Minh Phúc,Operations,null\r\n742813,Phan Ngọc Trang,Administration,null\r\n517935,Hoàng Hữu Hoa,Administration,null\r\n620630,Trần Kim Loan,Finance,null\r\n460153,Đỗ Anh Vân,Procurement,null\r\n855627,Phạm Anh Trang,Logistics,null\r\n216418,Lê Thị Quân,Quality Assurance,null\r\n789368,Trần Văn Huy,Logistics,null\r\n791548,Đặng Thanh Thảo,Administration,null\r\n207875,Võ Minh Trang,Production,null\r\n755288,Nguyễn Kim Tâm,Information Technology,null\r\n877788,Nguyễn Kim Khoa,Logistics,null\r\n536818,Đặng Thanh Quân,Customer Service,null\r\n844223,Vũ Ngọc Trí,Logistics,null\r\n533906,Nguyễn Văn Mạnh,Marketing,null\r\n170985,Lê Thị Vy,Administration,null\r\n439716,Ngô Hồng Trang,Research & Development,null\r\n441549,Hoàng Kim Trí,Research & Development,null\r\n253263,Trần Văn Nhung,Customer Service,null\r\n912016,Hồ Hữu Thủy,Human Resources,null\r\n891604,Ngô Thu Giang,Information Technology,null\r\n477103,Bùi Kim Thắng,Customer Service,null\r\n728935,Lê Kim Phương,Administration,null\r\n195393,Lê Hồng Quân,Finance,null\r\n464993,Hồ Kim Mai,Operations,null\r\n754752,Nguyễn Minh Trang,Research & Development,null\r\n789687,Bùi Thanh Hải,Information Technology,null\r\n270008,Bùi Minh Vân,Human Resources,null\r\n530256,Đỗ Hồng Thắng,Finance,null\r\n135044,Phan Xuân Thịnh,Quality Assurance,null\r\n196114,Ngô Đức Mai,Production,null\r\n908080,Vũ Xuân Nhung,Administration,null\r\n822237,Hoàng Thị Phúc,Administration,null\r\n977089,Lê Đức Nhung,Engineering,null\r\n849118,Đỗ Hồng Cường,Production,null\r\n362257,Vũ Kim Vân,Quality Assurance,null\r\n237106,Lý Thu Hoa,Customer Service,null\r\n288382,Trần Thu Kiên,Quality Assurance,null\r\n701794,Nguyễn Anh Long,Research & Development,null\r\n935300,Vũ Thanh Trí,Marketing,null\r\n618343,Nguyễn Ngọc Lan,Sales,null\r\n467193,Trần Thu Vân,Finance,null\r\n207045,Hồ Xuân Trang,Marketing,null\r\n541681,Ngô Ngọc Quyên,Legal & Compliance,null\r\n602603,Hoàng Thanh Trí,Human Resources,null\r\n621497,Vũ Thanh Hằng,Customer Service,null\r\n935850,Võ Kim Quân,Quality Assurance,null\r\n850126,Đỗ Văn Hải,Information Technology,null\r\n823361,Đặng Thu An,Research & Development,null\r\n370963,Hồ Thị Phương,Procurement,null\r\n512922,Lý Thu Phong,Quality Assurance,null\r\n753163,Đặng Thu Yến,Finance,null\r\n334092,Dương Đức Khoa,Quality Assurance,null\r\n791004,Vũ Xuân Bình,Production,null\r\n997381,Phạm Hữu Quyên,Finance,null\r\n857055,Huỳnh Hồng Lan,Operations,null\r\n131319,Hoàng Văn Kiên,Administration,null\r\n592078,Lý Thu Hiếu,Logistics,null\r\n964934,Đặng Anh Mạnh,Quality Assurance,null\r\n884707,Nguyễn Thu Huy,Customer Service,null\r\n343782,Phan Văn Việt,Information Technology,null\r\n243370,Lê Đức Bình,Procurement,null\r\n405495,Lê Đức Nam,Marketing,null\r\n288113,Phan Thanh Yến,Production,null\r\n479214,Bùi Ngọc Hùng,Engineering,4th\r\n169193,Phạm Xuân Vân,Information Technology,null\r\n673630,Phạm Xuân Quang,Sales,null\r\n711515,Phan Ngọc Trí,Customer Service,null\r\n496528,Hoàng Minh Loan,Information Technology,null\r\n461118,Lê Hữu Tuấn,Engineering,null\r\n610930,Phan Văn Đạt,Engineering,null\r\n685733,Hồ Hữu Loan,Human Resources,null\r\n941911,Võ Thị Vy,Procurement,null\r\n393635,Võ Minh Mạnh,Production,null\r\n268213,Vũ Minh Yến,Marketing,null\r\n613464,Dương Thị Hà,Engineering,null\r\n928476,Phạm Minh Giang,Legal & Compliance,null\r\n632731,Võ Hữu Kiên,Finance,null\r\n522007,Hoàng Kim Mạnh,Quality Assurance,5th\r\n355763,Phan Hữu Hoa,Customer Service,null\r\n283063,Lê Xuân Long,Finance,null\r\n254785,Phan Văn Mạnh,Engineering,null\r\n112093,Ngô Văn Quân,Information Technology,null\r\n940456,Bùi Ngọc Mai,Quality Assurance,null\r\n875959,Trần Thanh Phương,Information Technology,null\r\n228292,Đặng Thu Việt,Legal & Compliance,null\r\n358849,Vũ Hữu Hà,Production,null\r\n977571,Lê Minh Khánh,Quality Assurance,null\r\n121633,Vũ Anh Nhung,Legal & Compliance,null\r\n484495,Trần Kim Tâm,Human Resources,null\r\n604245,Nguyễn Xuân Nam,Procurement,null\r\n680680,Bùi Anh Thắng,Human Resources,null\r\n939477,Lê Văn Dũng,Quality Assurance,null\r\n751126,Ngô Anh Nam,Procurement,null\r\n896292,Lê Thị Thịnh,Marketing,null\r\n465972,Đỗ Thị Việt,Legal & Compliance,null\r\n390665,Đỗ Văn Phương,Procurement,null\r\n460752,Bùi Thu Loan,Operations,null\r\n151087,Đặng Minh Việt,Legal & Compliance,null\r\n284537,Bùi Kim Kiên,Procurement,null\r\n511903,Ngô Đức Cường,Operations,null\r\n746593,Đỗ Văn Cường,Human Resources,null\r\n868679,Trần Anh Hà,Marketing,null\r\n538542,Huỳnh Hữu Dũng,Logistics,2nd\r\n117880,Trần Ngọc Nam,Finance,null\r\n587411,Bùi Anh Mạnh,Finance,null\r\n167297,Lý Kim Mai,Information Technology,null\r\n654923,Võ Anh Vân,Logistics,4th\r\n993727,Phạm Thị Phương,Customer Service,null\r\n297239,Lê Minh Phương,Production,null\r\n991119,Lý Hồng Loan,Administration,null\r\n837713,Phan Thanh Hiếu,Legal & Compliance,null\r\n698790,Bùi Minh Sơn,Legal & Compliance,null\r\n634659,Hồ Thị Sơn,Production,null\r\n823550,Bùi Ngọc Yến,Quality Assurance,null\r\n812610,Phạm Anh Phúc,Legal & Compliance,null\r\n883365,Võ Minh Khánh,Logistics,null\r\n613728,Bùi Thanh Em,Human Resources,null\r\n913421,Trần Xuân Huy,Operations,null\r\n263517,Huỳnh Thu Yến,Sales,null\r\n770153,Võ Thanh Khánh,Finance,null\r\n517102,Phạm Xuân Hùng,Quality Assurance,null\r\n960498,Đỗ Thị Trung,Marketing,null\r\n354649,Bùi Hữu Đạt,Production,null\r\n969522,Trần Anh Linh,Customer Service,null\r\n323611,Võ Đức Trí,Finance,null\r\n277407,Vũ Ngọc Lan,Customer Service,null\r\n170858,Nguyễn Hữu Tuấn,Legal & Compliance,null\r\n998569,Nguyễn Thu Phúc,Engineering,null\r\n574291,Lý Minh Vân,Customer Service,null\r\n495508,Ngô Minh Khánh,Administration,null\r\n313478,Ngô Thu Mai,Quality Assurance,null\r\n539133,Trần Thị Nga,Administration,null\r\n201356,Huỳnh Thanh Phúc,Information Technology,null\r\n576861,Lý Thị Hoa,Logistics,null\r\n192389,Đặng Hữu Giang,Information Technology,null\r\n616440,Huỳnh Đức Kiên,Human Resources,null\r\n477467,Hồ Đức Giang,Information Technology,null\r\n397941,Vũ Văn Kiên,Legal & Compliance,null\r\n634392,Lý Hồng Hà,Sales,null\r\n611963,Huỳnh Anh Long,Quality Assurance,null\r\n385388,Nguyễn Minh Thắng,Legal & Compliance,null\r\n782735,Huỳnh Kim Nga,Administration,null\r\n730680,Ngô Anh Tú,Administration,null\r\n585032,Phạm Hữu Trí,Research & Development,null\r\n337854,Phạm Hữu Tâm,Engineering,null\r\n362440,Hoàng Xuân An,Sales,null\r\n199151,Hồ Đức Trang,Legal & Compliance,null\r\n782327,Phan Kim Quyên,Production,null\r\n492236,Hoàng Văn Sơn,Production,null\r\n925132,Phạm Thu Em,Marketing,null\r\n819501,Hoàng Anh Bình,Information Technology,5th\r\n467717,Lý Thu Hải,Research & Development,null\r\n240157,Phan Đức Oanh,Information Technology,null\r\n765842,Phạm Ngọc Hoa,Customer Service,null\r\n454513,Nguyễn Ngọc My,Operations,null\r\n365231,Bùi Thị Tâm,Customer Service,null\r\n886096,Nguyễn Thu Mai,Quality Assurance,null\r\n609504,Trần Hồng Quân,Procurement,null\r\n679955,Phan Anh Yến,Operations,null\r\n972911,Lý Anh Vân,Operations,null\r\n305276,Trần Hồng Dũng,Procurement,null\r\n398751,Đỗ Xuân Hằng,Sales,null\r\n651343,Huỳnh Hồng My,Customer Service,null\r\n132708,Trần Ngọc Vy,Procurement,null\r\n172104,Hoàng Thị Long,Research & Development,null\r\n941737,Dương Xuân Em,Sales,null\r\n276667,Đặng Ngọc Tú,Customer Service,null\r\n244363,Lý Ngọc Nhung,Human Resources,null\r\n774995,Bùi Thu Quyên,Operations,null\r\n338692,Lê Hồng Lan,Sales,1st\r\n344692,Bùi Hữu Nhi,Production,2nd\r\n907456,Lý Anh Quang,Information Technology,null\r\n378547,Đỗ Thanh Trung,Sales,null\r\n253926,Đặng Thanh Khoa,Procurement,null\r\n610850,Đỗ Đức Oanh,Finance,null\r\n776061,Phạm Thu Tú,Legal & Compliance,null\r\n175657,Phạm Ngọc Quang,Customer Service,null\r\n246151,Võ Kim Giang,Production,3rd\r\n108694,Đỗ Kim Hải,Administration,null\r\n313835,Huỳnh Thanh Khánh,Administration,null\r\n323286,Hồ Hữu Nam,Finance,null\r\n562999,Nguyễn Ngọc Oanh,Logistics,null\r\n884762,Phan Ngọc Phương,Human Resources,null\r\n986420,Võ Hữu Vân,Customer Service,null\r\n660204,Lý Kim Oanh,Information Technology,null\r\n344647,Bùi Văn My,Human Resources,null\r\n631585,Hồ Xuân Quang,Administration,null\r\n670806,Đỗ Thu Sơn,Production,null\r\n598060,Phan Anh Quyên,Sales,null\r\n290841,Huỳnh Xuân Trí,Administration,null\r\n435763,Đỗ Thu Dũng,Legal & Compliance,null\r\n395211,Hồ Thanh Mai,Information Technology,null\r\n800587,Trần Thu Em,Marketing,null\r\n149790,Ngô Văn Hoa,Information Technology,null\r\n369535,Đặng Minh Tâm,Finance,null\r\n619073,Dương Đức Hoa,Administration,null\r\n183475,Lý Thị Hiếu,Marketing,null\r\n851703,Ngô Anh Phong,Research & Development,null\r\n527577,Hoàng Minh My,Logistics,null\r\n438248,Phạm Thu Việt,Quality Assurance,null\r\n233265,Bùi Thị Hiếu,Engineering,null\r\n285475,Phan Minh Phương,Marketing,null\r\n197044,Võ Hữu Quân,Operations,null\r\n970535,Bùi Anh Hoa,Engineering,null\r\n922907,Đỗ Hồng Quang,Finance,null\r\n869169,Đặng Anh Lan,Marketing,null\r\n647570,Nguyễn Thị Thắng,Engineering,null\r\n888092,Hồ Kim Thắng,Marketing,null\r\n509777,Hoàng Thị Tú,Information Technology,null\r\n199391,Đỗ Minh An,Operations,null\r\n483614,Phạm Hữu Hoa,Research & Development,null\r\n404003,Võ Thanh Hà,Quality Assurance,null\r\n987334,Nguyễn Hữu My,Customer Service,null\r\n137669,Dương Hồng Quân,Engineering,null\r\n375157,Đặng Thu My,Engineering,null\r\n853577,Võ Hữu Tuấn,Production,null\r\n446548,Phan Xuân Quyên,Engineering,null\r\n393746,Bùi Kim Linh,Operations,null\r\n872345,Lý Hồng Nhi,Research & Development,null\r\n497374,Bùi Thu Nga,Production,null\r\n489039,Bùi Văn Sơn,Finance,null\r\n106732,Đặng Minh Mạnh,Production,null\r\n878147,Huỳnh Hồng Khoa,Procurement,null\r\n717593,Lê Văn Khánh,Production,null\r\n647633,Lê Ngọc Loan,Engineering,null\r\n952102,Hoàng Hồng Phong,Procurement,null\r\n131083,Đặng Thu Oanh,Production,null\r\n946308,Lý Anh Nam,Customer Service,null\r\n261843,Ngô Đức Hiếu,Legal & Compliance,null\r\n980611,Bùi Văn Hải,Administration,null\r\n180070,Nguyễn Thu My,Information Technology,null\r\n955831,Dương Kim Khoa,Finance,null\r\n587561,Huỳnh Anh Mai,Marketing,null\r\n983293,Đặng Thị My,Legal & Compliance,null\r\n512718,Vũ Thị Phong,Legal & Compliance,null\r\n867685,Lê Hồng Phúc,Administration,null\r\n851613,Phan Thị Hùng,Human Resources,null\r\n693754,Đặng Anh Loan,Production,null\r\n167310,Hồ Hồng Giang,Marketing,null\r\n550935,Huỳnh Ngọc Loan,Production,null\r\n148616,Đỗ Minh Trang,Research & Development,null\r\n199189,Nguyễn Văn Loan,Legal & Compliance,null\r\n781351,Võ Minh Phúc,Quality Assurance,null\r\n962518,Ngô Hồng Hùng,Procurement,null\r\n488708,Đặng Văn Bình,Procurement,null\r\n972032,Phan Văn Quyên,Operations,null\r\n497090,Phạm Văn Nam,Procurement,null\r\n229118,Dương Đức Hiếu,Logistics,null\r\n382900,Dương Hồng Đạt,Finance,null\r\n100651,Phan Minh Dũng,Human Resources,null\r\n360370,Ngô Ngọc Hải,Customer Service,null\r\n947004,Lý Ngọc Quân,Human Resources,null\r\n197253,Nguyễn Hồng Vy,Procurement,null\r\n359058,Dương Thị Phương,Research & Development,null\r\n741199,Ngô Hồng Kiên,Research & Development,null\r\n960433,Bùi Hữu Vy,Finance,null\r\n909821,Dương Minh Cường,Engineering,null\r\n861382,Vũ Ngọc Oanh,Production,null\r\n366680,Trần Thu Phúc,Marketing,null\r\n292049,Lê Anh Tâm,Human Resources,null\r\n494687,Hồ Thanh Quân,Logistics,null\r\n155867,Đỗ Đức Nga,Logistics,3rd\r\n310624,Võ Kim Hằng,Production,null\r\n403439,Dương Đức Nhung,Legal & Compliance,null\r\n306299,Đặng Minh Trí,Information Technology,null\r\n939305,Nguyễn Xuân Quân,Production,null\r\n841719,Nguyễn Thu Giang,Logistics,null\r\n154612,Trần Thu Tú,Engineering,null\r\n543952,Ngô Anh Quân,Procurement,null\r\n884072,Lý Xuân Hoa,Sales,null\r\n148735,Đỗ Ngọc Tuấn,Customer Service,null\r\n243912,Trần Thị Nam,Engineering,null\r\n478551,Phạm Anh Lan,Sales,null\r\n775113,Võ Hữu Trung,Information Technology,null\r\n";
+
+  const HEADER_ALIASES = {
+    staffId: ['staffid','staff id','id','employeeid','employee id','staffno','staff no'],
+    fullName: ['fullname','full name','name','staffname','staff name'],
+    department: ['department','dept'],
+  };
+
+  // ============================================================
+  // STATE
+  // ============================================================
+  function loadDefaultParticipants(){
+    try { return parseParticipantCSV(DEFAULT_PARTICIPANTS_CSV).participants; }
+    catch (err) { console.error('Failed to load embedded demo participants:', err); return []; }
+  }
+
+  function createInitialState(){
+    return {
+      screen: 'setup',              // setup | roundIntro | draw | roundRecap | historyRecap | final
+      participants: loadDefaultParticipants(),
+      isDemoData: true,             // true until the host uploads a real event-day CSV
+      importError: null,
+      importWarnings: [],
+      rounds: clone(DEFAULT_ROUNDS),
+      currentRoundIndex: 0,
+      roundWinners: [],             // roundWinners[roundIndex] = [{staffId,fullName,department}]
+      candidate: null,
+      pendingWinner: null,
+      drawPhase: 'idle',            // idle | rolling | revealed | wonPause
+      poolExhausted: false,
+      lastAction: null,             // single-level undo snapshot
+      rollTimer: null,
+      viewRoundIndex: 0,
+      preHistoryScreen: null,
+    };
+  }
+  let state = createInitialState();
+
+  // ============================================================
+  // UTIL
+  // ============================================================
+  function clone(x){ return JSON.parse(JSON.stringify(x)); }
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function randomDigits(len){
+    let s='';
+    for(let i=0;i<len;i++) s += Math.floor(Math.random()*10);
+    return s;
+  }
+  function normalizeHeader(s){ return s.trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' '); }
+
+  // ============================================================
+  // SOUND EFFECTS — synthesized with the Web Audio API, so no
+  // audio files need to be bundled into this single-file app.
+  // Toggle/volume are host-configurable on the setup screen.
+  // ============================================================
+  let audioCtx = null;
+  function ensureAudioCtx(){
+    if (!CONFIG.sound.enabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playTone(freq, startOffset, duration, type, peakGain){
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(peakGain * CONFIG.sound.volume, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  }
+  function playTick(){ playTone(700 + Math.random() * 300, 0, 0.06, 'square', 0.18); }
+  function playReveal(){ playTone(440, 0, 0.15, 'sine', 0.25); playTone(880, 0.05, 0.2, 'sine', 0.2); }
+  function playWinChime(){
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => playTone(freq, i * 0.12, 0.5, 'triangle', 0.22));
+  }
+  function playBuzz(){ playTone(140, 0, 0.25, 'sawtooth', 0.2); }
+
+  // ============================================================
+  // CSV PARSING / IMPORT
+  // ============================================================
+  function parseCSV(text){
+    const rows = []; let row = [], field = '', inQuotes = false;
+    for (let i=0;i<text.length;i++){
+      const c = text[i];
+      if (inQuotes){
+        if (c === '"'){
+          if (text[i+1] === '"'){ field += '"'; i++; } else { inQuotes = false; }
+        } else field += c;
+      } else {
+        if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(field); field=''; }
+        else if (c === '\r'){ /* skip */ }
+        else if (c === '\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+        else field += c;
+      }
+    }
+    if (field.length || row.length){ row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(c => c.trim() !== ''));
+  }
+
+  function detectColumns(headerRow){
+    const norm = headerRow.map(normalizeHeader);
+    const map = {};
+    for (const key in HEADER_ALIASES){
+      const idx = norm.findIndex(h => HEADER_ALIASES[key].includes(h));
+      if (idx === -1) return null;
+      map[key] = idx;
+    }
+    return map;
+  }
+
+  // Shared by the embedded demo dataset and real CSV uploads, so both go through
+  // identical column-detection/dedupe rules.
+  function parseParticipantCSV(text){
+    text = String(text ?? '').replace(/^﻿/, '');
+    const rows = parseCSV(text);
+    if (rows.length < 2) throw new Error('CSV has no data rows.');
+    const map = detectColumns(rows[0]);
+    if (!map) throw new Error('Could not find required columns: Staff ID, Full Name, Department.');
+    const seen = new Set(); const duplicates = new Set(); const participants = [];
+    for (let i=1;i<rows.length;i++){
+      const r = rows[i];
+      const staffId = (r[map.staffId] || '').trim();
+      const fullName = (r[map.fullName] || '').trim();
+      const department = (r[map.department] || '').trim();
+      if (!staffId) continue;
+      if (seen.has(staffId)) { duplicates.add(staffId); continue; }
+      seen.add(staffId);
+      participants.push({ staffId, fullName, department, status:'active', claimedPrize:'', roundStrikes:0 });
+    }
+    const warnings = duplicates.size
+      ? [`Duplicate staffId(s) ignored (first occurrence kept): ${[...duplicates].join(', ')}`]
+      : [];
+    return { participants, warnings };
+  }
+
+  function handleCSVFile(file){
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const { participants, warnings } = parseParticipantCSV(String(e.target.result));
+        state.participants = participants;
+        state.importWarnings = warnings;
+        state.importError = null;
+        state.isDemoData = false;
+      } catch (err){
+        state.importError = err.message;
+        state.participants = [];
+      }
+      render();
+    };
+    reader.readAsText(file);
+  }
+
+  // ============================================================
+  // ROUND CONFIG EDITING (setup screen)
+  // ============================================================
+  function updateRoundField(idx, field, value){
+    if (field === 'slots') value = Math.max(0, parseInt(value,10) || 0);
+    state.rounds[idx][field] = value;
+    // no render() here on purpose — re-rendering on every keystroke would blow away input focus
+  }
+  function handleRoundImage(event, idx){
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { state.rounds[idx].prizeImage = e.target.result; render(); };
+    reader.readAsDataURL(file);
+  }
+  function addRound(){
+    state.rounds.push({ label:`Prize ${state.rounds.length+1}`, slots:1, desc:'', prizeImage:'' });
+    render();
+  }
+  function removeRound(idx){
+    if (state.rounds.length <= 1){ alert('At least one round is required.'); return; }
+    state.rounds.splice(idx,1);
+    render();
+  }
+
+  // ============================================================
+  // DRAW LOGIC
+  // ============================================================
+  function getActivePool(){ return state.participants.filter(p => p.status === 'active'); }
+
+  function resetRoundStrikesActiveOnly(){
+    state.participants.forEach(p => { if (p.status === 'active') p.roundStrikes = 0; });
+  }
+
+  function startShow(){
+    if (!state.participants.length){ alert('Please import a valid CSV first.'); return; }
+    const totalSlots = state.rounds.reduce((s,r) => s + r.slots, 0);
+    if (totalSlots > state.participants.length){
+      if (!confirm(`Total prize slots (${totalSlots}) exceed participant count (${state.participants.length}). Continue anyway?`)) return;
+    }
+    state.currentRoundIndex = 0;
+    state.roundWinners = state.rounds.map(() => []);
+    resetRoundStrikesActiveOnly();
+    state.lastAction = null;
+    state.screen = 'roundIntro';
+    render();
+  }
+
+  function beginRound(){
+    state.screen = 'draw';
+    state.drawPhase = 'idle';
+    state.candidate = null;
+    state.poolExhausted = false;
+    render();
+  }
+
+  function rollSlot(){
+    const pool = getActivePool();
+    if (!pool.length){ state.poolExhausted = true; render(); return; }
+    state.poolExhausted = false;
+    const winner = pool[Math.floor(Math.random() * pool.length)];
+    state.pendingWinner = winner;
+    state.drawPhase = 'rolling';
+    ensureAudioCtx(); // must be created synchronously inside this click handler for autoplay policy
+    render();
+
+    const idLen = Math.max(3, ...state.participants.map(p => p.staffId.length));
+    const maxTicks = Math.max(1, Math.round(CONFIG.animation.rollDurationMs / CONFIG.animation.tickIntervalMs));
+    let ticks = 0;
+    clearInterval(state.rollTimer);
+    state.rollTimer = setInterval(() => {
+      ticks++;
+      const el = document.getElementById('rollDisplay');
+      if (el) el.textContent = randomDigits(idLen);
+      playTick();
+      if (ticks >= maxTicks){
+        clearInterval(state.rollTimer);
+        state.candidate = state.pendingWinner;
+        state.pendingWinner = null;
+        state.drawPhase = 'revealed';
+        playReveal();
+        render();
+      }
+    }, CONFIG.animation.tickIntervalMs);
+  }
+
+  function snapshotForUndo(){
+    state.lastAction = {
+      participants: clone(state.participants),
+      roundWinners: clone(state.roundWinners),
+      candidate: clone(state.candidate),
+      drawPhase: state.drawPhase,
+      screen: state.screen,
+    };
+  }
+
+  function confirmClaim(){
+    if (!state.candidate) return;
+    snapshotForUndo();
+    const p = state.participants.find(x => x.staffId === state.candidate.staffId);
+    p.status = 'claimed';
+    p.claimedPrize = state.rounds[state.currentRoundIndex].label;
+    state.roundWinners[state.currentRoundIndex].push({ staffId: p.staffId, fullName: p.fullName, department: p.department });
+    state.drawPhase = 'wonPause';
+    playWinChime();
+    render();
+  }
+
+  function rerollAbsent(){
+    if (!state.candidate) return;
+    snapshotForUndo();
+    // Strike counter is per-round only (resets each round) — see PRP §5.
+    // Two no-shows within the SAME round permanently eliminates the staffId
+    // from every remaining round, not just this one.
+    const p = state.participants.find(x => x.staffId === state.candidate.staffId);
+    p.roundStrikes = (p.roundStrikes || 0) + 1;
+    if (p.roundStrikes >= 2) p.status = 'eliminated';
+    state.candidate = null;
+    state.drawPhase = 'idle';
+    playBuzz();
+    render();
+  }
+
+  function continueAfterWin(){
+    state.candidate = null;
+    const round = state.rounds[state.currentRoundIndex];
+    state.screen = (state.roundWinners[state.currentRoundIndex].length >= round.slots) ? 'roundRecap' : 'draw';
+    state.drawPhase = 'idle';
+    render();
+  }
+
+  function forceFinishRound(){
+    state.poolExhausted = false;
+    state.screen = 'roundRecap';
+    render();
+  }
+
+  function undoLast(){
+    if (!state.lastAction){ alert('Nothing to undo.'); return; }
+    const s = state.lastAction;
+    state.participants = s.participants;
+    state.roundWinners = s.roundWinners;
+    state.candidate = s.candidate;
+    state.drawPhase = s.drawPhase;
+    state.screen = s.screen;
+    state.lastAction = null;
+    render();
+  }
+
+  function goNextRound(){
+    state.currentRoundIndex++;
+    resetRoundStrikesActiveOnly();
+    state.candidate = null;
+    state.lastAction = null;
+    state.drawPhase = 'idle';
+    state.screen = 'roundIntro';
+    render();
+  }
+
+  function toFinal(){ state.screen = 'final'; render(); }
+
+  // ============================================================
+  // HISTORY (previous-round recap) NAVIGATION
+  // ============================================================
+  function viewHistory(idx){
+    state.preHistoryScreen = state.screen;
+    state.viewRoundIndex = idx;
+    state.screen = 'historyRecap';
+    render();
+  }
+  function historyPrev(){ if (state.viewRoundIndex > 0){ state.viewRoundIndex--; render(); } }
+  function historyNext(){ if (state.viewRoundIndex < state.currentRoundIndex){ state.viewRoundIndex++; render(); } }
+  function returnToCurrent(){ state.screen = state.preHistoryScreen || 'roundRecap'; render(); }
+
+  // ============================================================
+  // EXPORT / RESET
+  // ============================================================
+  function csvEscape(v){
+    v = String(v ?? '');
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+  }
+  function exportResults(){
+    const header = ['staffId','fullName','department','claimedPrize','finalStatus'];
+    const lines = [header.join(',')];
+    state.participants.forEach(p => {
+      const finalStatus = p.status === 'claimed' ? 'claimed' : (p.status === 'eliminated' ? 'eliminated' : 'active-unclaimed');
+      lines.push([p.staffId, p.fullName, p.department, p.claimedPrize || '', finalStatus].map(csvEscape).join(','));
+    });
+    // Leading BOM keeps Vietnamese diacritics readable when opened in Excel.
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const ts = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+    a.href = url; a.download = `lucky-draw-results-${ts}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  function resetEvent(){
+    if (!confirm('Start a new event? This clears all participants and results — make sure you already exported.')) return;
+    state = createInitialState();
+    render();
+  }
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  function renderStatsBar(){
+    const active = state.participants.filter(p => p.status === 'active').length;
+    const eliminated = state.participants.filter(p => p.status === 'eliminated').length;
+    const claimed = state.participants.filter(p => p.status === 'claimed').length;
+    return `<div class="stats-bar">Active: ${active} &nbsp;|&nbsp; Eliminated (no-show x2): ${eliminated} &nbsp;|&nbsp; Claimed: ${claimed}</div>`;
+  }
+
+  function renderTopBar(){
+    const roundLabel = (state.screen !== 'setup' && state.rounds[state.currentRoundIndex])
+      ? ' — ' + escapeHtml(state.rounds[state.currentRoundIndex].label) : '';
+    return `<header class="topbar">
+      <img src="${CONFIG.brand.logo}" alt="INSEE" class="logo" onerror="this.style.display='none'">
+      <div class="topbar-title">Lucky Draw${roundLabel}</div>
+    </header>`;
+  }
+
+  function renderSetup(){
+    const hasData = state.participants.length > 0;
+    return `
+    <main class="screen setup">
+      <h1>Set Up the Lucky Draw</h1>
+
+      <section class="card">
+        <h2>1. Import Checked-in Staff (CSV)</h2>
+        <p class="hint">Columns required: Staff ID, Full Name, Department (header names are flexible).</p>
+        <input type="file" accept=".csv,text/csv" onchange="handleCSVFile(this.files[0])">
+        ${state.importError ? `<p class="error">⚠ ${escapeHtml(state.importError)}</p>` : ''}
+        ${state.importWarnings.map(w => `<p class="warning">⚠ ${escapeHtml(w)}</p>`).join('')}
+        ${hasData && state.isDemoData ? `<p class="warning">⚠ ${state.participants.length} DEMO participants loaded — replace with the real event-day CSV before the show.</p>` : ''}
+        ${hasData && !state.isDemoData ? `<p class="success">✅ ${state.participants.length} participants loaded.</p>` : ''}
+      </section>
+
+      <section class="card">
+        <h2>2. Configure Prize Rounds</h2>
+        <table class="round-config">
+          <thead><tr><th>Round Label</th><th>Slots</th><th>Prize Description</th><th>Image</th><th></th></tr></thead>
+          <tbody>
+          ${state.rounds.map((r, idx) => `
+            <tr>
+              <td><input type="text" value="${escapeHtml(r.label)}" oninput="updateRoundField(${idx},'label',this.value)"></td>
+              <td><input type="number" min="0" style="width:4.5em" value="${r.slots}" oninput="updateRoundField(${idx},'slots',this.value)"></td>
+              <td><input type="text" value="${escapeHtml(r.desc)}" placeholder="e.g. iPhone 17 Duo" oninput="updateRoundField(${idx},'desc',this.value)"></td>
+              <td>
+                <input type="file" accept="image/*" onchange="handleRoundImage(event, ${idx})">
+                ${r.prizeImage ? `<img src="${r.prizeImage}" class="thumb">` : ''}
+              </td>
+              <td><button class="btn-ghost" onclick="removeRound(${idx})">✕</button></td>
+            </tr>
+          `).join('')}
+          </tbody>
+        </table>
+        <button class="btn-ghost" onclick="addRound()">+ Add Round</button>
+      </section>
+
+      <section class="card">
+        <h2>3. Roll Animation Speed</h2>
+        <label>Duration per roll (ms):
+          <input type="number" min="500" step="100" value="${CONFIG.animation.rollDurationMs}"
+            oninput="CONFIG.animation.rollDurationMs = Math.max(500, parseInt(this.value,10) || 2500)">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>4. Sound Effects</h2>
+        <label style="display:flex; align-items:center; gap:0.5rem;">
+          <input type="checkbox" ${CONFIG.sound.enabled ? 'checked' : ''} onchange="CONFIG.sound.enabled = this.checked">
+          Enable rolling &amp; winner sound effects
+        </label>
+        <label style="display:block; margin-top:0.6rem;">Volume:
+          <input type="range" min="0" max="1" step="0.05" value="${CONFIG.sound.volume}"
+            oninput="CONFIG.sound.volume = parseFloat(this.value)">
+        </label>
+        <button class="btn-ghost" style="margin-top:0.6rem;" onclick="ensureAudioCtx(); playWinChime();">🔊 Test Sound</button>
+      </section>
+
+      <button class="btn-primary btn-large" ${hasData ? '' : 'disabled'} onclick="startShow()">🎉 Start Show</button>
+    </main>`;
+  }
+
+  function renderRoundIntro(){
+    const round = state.rounds[state.currentRoundIndex];
+    const pool = getActivePool();
+    const warn = pool.length < round.slots;
+    return `
+    <main class="screen stage">
+      <div class="top-row">
+        ${state.currentRoundIndex > 0 ? `<button class="btn-ghost" onclick="viewHistory(${state.currentRoundIndex-1})">⏪ View Previous Rounds</button>` : '<span></span>'}
+        <span></span>
+      </div>
+      <div class="round-order">Round ${state.currentRoundIndex+1} of ${state.rounds.length}</div>
+      <h1 class="prize-title">${escapeHtml(round.label)}</h1>
+      ${round.prizeImage ? `<img src="${round.prizeImage}" class="prize-image">` : ''}
+      ${round.desc ? `<p class="prize-desc">${escapeHtml(round.desc)}</p>` : ''}
+      <p class="slots-info">${round.slots} winner${round.slots === 1 ? '' : 's'} this round</p>
+      ${warn ? `<p class="warning">⚠ Only ${pool.length} eligible participant(s) remain for ${round.slots} slot(s).</p>` : ''}
+      <button class="btn-primary btn-large" onclick="beginRound()">▶ Begin Round</button>
+      ${renderStatsBar()}
+    </main>`;
+  }
+
+  function renderRoundWinnersSoFar(){
+    const list = state.roundWinners[state.currentRoundIndex];
+    if (!list.length) return '';
+    return `<div class="winners-so-far"><strong>Confirmed so far:</strong> ${list.map(w => escapeHtml(w.fullName)).join(', ')}</div>`;
+  }
+
+  function renderDraw(){
+    const round = state.rounds[state.currentRoundIndex];
+    const wonCount = state.roundWinners[state.currentRoundIndex].length;
+    let center = '';
+    if (state.poolExhausted){
+      center = `<p class="warning">⚠ No eligible participants remain for this round.</p>
+        <button class="btn-primary" onclick="forceFinishRound()">Skip Remaining Slots &amp; Finish Round</button>`;
+    } else if (state.drawPhase === 'idle'){
+      center = `<button class="btn-primary btn-large" onclick="rollSlot()">🎲 Roll</button>`;
+    } else if (state.drawPhase === 'rolling'){
+      center = `<div id="rollDisplay" class="roll-display rolling">000</div>
+        <div class="skeleton" style="width:60%;margin:0 auto;"></div>
+        <div class="skeleton" style="width:40%;margin:0 auto;"></div>`;
+    } else if (state.drawPhase === 'revealed'){
+      const c = state.candidate;
+      center = `
+        <div class="roll-display">${escapeHtml(c.staffId)}</div>
+        <div class="candidate-name">${escapeHtml(c.fullName)}</div>
+        <div class="candidate-dept">${escapeHtml(c.department)}</div>
+        <div class="action-row">
+          <button class="btn-primary" onclick="confirmClaim()">✅ Confirm Claimed</button>
+          <button class="btn-ghost" onclick="rerollAbsent()">🔁 Re-roll (Absent)</button>
+        </div>`;
+    } else if (state.drawPhase === 'wonPause'){
+      const w = state.roundWinners[state.currentRoundIndex][wonCount-1];
+      center = `
+        <div class="winner-banner">🎉 WINNER!</div>
+        <div class="roll-display">${escapeHtml(w.staffId)}</div>
+        <div class="candidate-name">${escapeHtml(w.fullName)}</div>
+        <div class="candidate-dept">${escapeHtml(w.department)}</div>
+        <button class="btn-primary btn-large" onclick="continueAfterWin()">▶ Continue</button>`;
+    }
+    const displayedWinnerNo = Math.min(wonCount + (state.drawPhase === 'wonPause' ? 0 : 1), round.slots);
+    return `
+    <main class="screen stage">
+      <div class="top-row">
+        ${state.currentRoundIndex > 0 && state.drawPhase !== 'rolling' ? `<button class="btn-ghost" onclick="viewHistory(${state.currentRoundIndex-1})">⏪ Previous Rounds</button>` : '<span></span>'}
+        ${state.lastAction ? `<button class="btn-ghost" onclick="undoLast()">↩ Undo</button>` : '<span></span>'}
+      </div>
+      <div class="round-order">${escapeHtml(round.label)} — Winner ${displayedWinnerNo} of ${round.slots}</div>
+      <div class="draw-center">${center}</div>
+      ${renderRoundWinnersSoFar()}
+      ${renderStatsBar()}
+    </main>`;
+  }
+
+  function renderRecap(readOnly){
+    const idx = readOnly ? state.viewRoundIndex : state.currentRoundIndex;
+    const round = state.rounds[idx];
+    const winners = state.roundWinners[idx] || [];
+    const isLastRound = state.currentRoundIndex === state.rounds.length - 1;
+    return `
+    <main class="screen stage">
+      <div class="round-order">${readOnly ? 'Recap — ' : ''}${escapeHtml(round.label)}</div>
+      <h1 class="prize-title">🏆 Winners</h1>
+      <ul class="winner-list">
+        ${winners.map(w => `<li><span class="wid">${escapeHtml(w.staffId)}</span> ${escapeHtml(w.fullName)} <span class="wdept">(${escapeHtml(w.department)})</span></li>`).join('') || '<li class="muted">No winners recorded.</li>'}
+      </ul>
+      <div class="action-row">
+        ${readOnly ? `
+          <button class="btn-ghost" ${idx <= 0 ? 'disabled' : ''} onclick="historyPrev()">◀ Earlier Round</button>
+          <button class="btn-ghost" ${idx >= state.currentRoundIndex ? 'disabled' : ''} onclick="historyNext()">Later Round ▶</button>
+          <button class="btn-primary" onclick="returnToCurrent()">⤴ Return to Current</button>
+        ` : `
+          ${state.currentRoundIndex > 0 ? `<button class="btn-ghost" onclick="viewHistory(${state.currentRoundIndex-1})">⏪ View Previous Rounds</button>` : ''}
+          <button class="btn-primary btn-large" onclick="${isLastRound ? 'toFinal()' : 'goNextRound()'}">${isLastRound ? '📋 View Final Summary' : 'Next Round ▶'}</button>
+        `}
+      </div>
+      ${renderStatsBar()}
+    </main>`;
+  }
+
+  function renderFinal(){
+    const roundBlocks = state.rounds.map((round, idx) => {
+      const winners = state.roundWinners[idx] || [];
+      if (!winners.length) return '';
+      return `
+        <div class="final-round-block">
+          <div class="round-order">${escapeHtml(round.label)}${round.desc ? ' — ' + escapeHtml(round.desc) : ''}</div>
+          <ul class="winner-list">
+            ${winners.map(w => `<li><span class="wid">${escapeHtml(w.staffId)}</span> ${escapeHtml(w.fullName)} <span class="wdept">(${escapeHtml(w.department)})</span></li>`).join('')}
+          </ul>
+        </div>`;
+    }).join('') || '<p class="muted">No prizes were claimed this event.</p>';
+    return `
+    <main class="screen stage">
+      <h1 class="prize-title">🏁 Final Results — Winners</h1>
+      ${roundBlocks}
+      <p class="hint" style="color:var(--muted);">Export below includes the full participant roster with claim status, for P&amp;C prize-collection follow-up.</p>
+      <div class="action-row">
+        <button class="btn-primary btn-large" onclick="exportResults()">⬇ Export Full Roster (CSV)</button>
+        <button class="btn-ghost" onclick="resetEvent()">🔄 Start New Event</button>
+      </div>
+    </main>`;
+  }
+
+  function render(){
+    const app = document.getElementById('app');
+    let body = '';
+    switch (state.screen){
+      case 'setup': body = renderSetup(); break;
+      case 'roundIntro': body = renderRoundIntro(); break;
+      case 'draw': body = renderDraw(); break;
+      case 'roundRecap': body = renderRecap(false); break;
+      case 'historyRecap': body = renderRecap(true); break;
+      case 'final': body = renderFinal(); break;
+    }
+    app.innerHTML = renderTopBar() + body;
+  }
+
+  render();
+</script>
+</body>
+</html>

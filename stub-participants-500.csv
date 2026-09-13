@@ -1,0 +1,501 @@
+﻿staffId,fullName,department,claim
+196576,Lê Đức An,Information Technology,null
+441014,Phạm Đức Linh,Production,null
+435568,Bùi Xuân Vân,Production,null
+710856,Phan Anh Nhung,Customer Service,null
+290972,Nguyễn Thanh Phúc,Customer Service,null
+958660,Hồ Ngọc Vân,Administration,null
+855689,Vũ Thị Oanh,Administration,null
+327423,Hồ Văn Long,Marketing,5th
+684329,Ngô Minh Thảo,Operations,null
+764706,Huỳnh Hữu Hùng,Engineering,null
+654296,Hồ Xuân Lan,Procurement,null
+767107,Nguyễn Ngọc Tâm,Customer Service,null
+886159,Võ Minh Giang,Finance,null
+944568,Đỗ Văn Nhung,Research & Development,null
+387954,Võ Văn Thảo,Production,null
+287214,Hoàng Hữu Khoa,Logistics,5th
+704575,Hoàng Anh Hà,Information Technology,null
+283933,Hồ Hữu Giang,Finance,null
+703956,Hoàng Hữu Giang,Legal & Compliance,null
+390471,Võ Xuân Tú,Information Technology,null
+756352,Lê Ngọc Tuấn,Logistics,null
+636526,Hồ Thu Nga,Quality Assurance,null
+946862,Phan Anh Phương,Customer Service,null
+341489,Lý Minh Hiếu,Operations,null
+747704,Đỗ Xuân Thắng,Research & Development,null
+655302,Nguyễn Anh Khánh,Engineering,null
+721448,Hoàng Minh Hoa,Research & Development,null
+519028,Bùi Văn Huy,Customer Service,4th
+473542,Dương Minh Linh,Information Technology,null
+170760,Huỳnh Thu Mai,Sales,null
+942735,Bùi Hồng Lan,Engineering,null
+272297,Vũ Thu Bình,Production,null
+471894,Nguyễn Minh Nhung,Customer Service,null
+951576,Phan Hồng Sơn,Customer Service,null
+203910,Ngô Hữu Trang,Human Resources,null
+634709,Đỗ Minh Đạt,Operations,null
+630341,Lý Hữu Tuấn,Logistics,null
+484900,Phạm Kim Quyên,Engineering,null
+346019,Trần Ngọc Mạnh,Procurement,null
+614708,Đặng Minh Lan,Administration,null
+459438,Huỳnh Xuân Khánh,Quality Assurance,null
+163635,Nguyễn Kim Quang,Operations,null
+176459,Đỗ Thị Thủy,Information Technology,null
+884969,Hồ Xuân Yến,Administration,null
+381583,Đỗ Đức Mai,Human Resources,null
+721821,Phạm Minh Lan,Finance,null
+913318,Hoàng Ngọc Kiên,Logistics,null
+146613,Phan Minh An,Logistics,null
+300048,Lê Ngọc Phong,Marketing,null
+283247,Hoàng Xuân Quyên,Marketing,null
+299381,Huỳnh Văn Em,Administration,null
+971239,Bùi Kim Vy,Administration,null
+679587,Trần Thu Phong,Research & Development,null
+506062,Đặng Hồng Sơn,Legal & Compliance,null
+262814,Vũ Ngọc Long,Sales,null
+665786,Hoàng Đức Thảo,Human Resources,null
+545291,Phạm Anh Trung,Quality Assurance,null
+957378,Lý Ngọc Việt,Quality Assurance,null
+329084,Lê Anh Nam,Research & Development,null
+897699,Đặng Ngọc Thịnh,Information Technology,null
+508189,Hoàng Thanh Nam,Logistics,null
+751433,Võ Thị Long,Logistics,null
+823448,Nguyễn Kim Phong,Marketing,null
+170269,Đặng Xuân Trung,Research & Development,null
+615839,Đỗ Văn Trung,Finance,null
+758152,Võ Xuân Thắng,Finance,null
+785730,Lý Ngọc Em,Human Resources,null
+111900,Hồ Ngọc Hằng,Marketing,null
+244082,Phan Hữu Khoa,Legal & Compliance,null
+987221,Phan Đức Mai,Customer Service,null
+205668,Vũ Minh Long,Operations,null
+744209,Phan Ngọc Thủy,Quality Assurance,null
+694628,Bùi Ngọc Phong,Engineering,null
+525865,Huỳnh Anh Lan,Administration,null
+846064,Vũ Đức Tuấn,Finance,null
+224682,Dương Kim Dũng,Human Resources,null
+487366,Phạm Văn Cường,Engineering,null
+652371,Lê Hồng Hoa,Research & Development,null
+688533,Lý Kim Quân,Operations,null
+946976,Ngô Đức Bình,Customer Service,null
+643477,Trần Hồng Mai,Production,null
+902862,Đỗ Hồng Kiên,Operations,null
+870801,Võ Thanh Dũng,Sales,null
+455089,Lý Thị Trung,Finance,null
+328277,Đặng Thị Hằng,Procurement,null
+551257,Đặng Thị Hiếu,Engineering,null
+400902,Đặng Đức Hải,Logistics,null
+594311,Võ Đức Sơn,Research & Development,null
+173008,Ngô Thu Thủy,Legal & Compliance,null
+927177,Đặng Đức Thịnh,Finance,null
+251103,Phạm Thu Sơn,Research & Development,null
+184536,Hồ Đức Cường,Information Technology,null
+554141,Đặng Hồng Vy,Administration,null
+665932,Trần Anh Nam,Finance,null
+912087,Lê Xuân Phúc,Production,null
+800257,Hoàng Đức Trí,Information Technology,null
+901791,Huỳnh Thị Em,Quality Assurance,null
+370168,Phạm Anh Vân,Legal & Compliance,null
+838901,Vũ Văn Trí,Quality Assurance,null
+201492,Đỗ Hồng Sơn,Marketing,null
+292139,Nguyễn Thu Việt,Research & Development,null
+975374,Lý Hồng Giang,Operations,null
+225579,Đỗ Văn Dũng,Administration,null
+700004,Đặng Anh Yến,Sales,null
+427132,Ngô Văn Long,Legal & Compliance,null
+833465,Vũ Ngọc Quang,Logistics,null
+718879,Dương Hồng Khoa,Customer Service,null
+871101,Phan Hồng Nhi,Engineering,null
+968494,Dương Thu Nam,Information Technology,null
+414202,Trần Đức Nga,Customer Service,null
+796257,Ngô Minh Linh,Finance,null
+819511,Phạm Ngọc Hiếu,Sales,null
+654199,Dương Minh Việt,Engineering,null
+615635,Nguyễn Đức Khoa,Legal & Compliance,null
+782742,Đỗ Hữu Vân,Marketing,null
+411681,Lý Minh Nam,Finance,null
+770378,Vũ Anh Loan,Procurement,null
+630112,Võ Văn Giang,Human Resources,null
+590443,Lý Xuân Sơn,Quality Assurance,null
+987149,Dương Đức My,Finance,null
+969022,Phan Thu Giang,Information Technology,null
+961491,Huỳnh Anh Quyên,Finance,5th
+409908,Phan Anh Phúc,Sales,null
+259185,Đỗ Hồng Phúc,Sales,null
+970595,Lý Hồng An,Quality Assurance,null
+742656,Ngô Hữu Khoa,Production,null
+691125,Hồ Kim Hoa,Marketing,null
+697868,Phạm Anh Thảo,Research & Development,null
+548554,Phạm Hữu Oanh,Quality Assurance,null
+103656,Võ Kim My,Research & Development,null
+325510,Vũ Kim Việt,Administration,null
+812629,Đỗ Minh Thịnh,Human Resources,null
+641333,Đặng Xuân Việt,Production,null
+840063,Bùi Anh Yến,Research & Development,null
+102682,Nguyễn Anh Phương,Research & Development,null
+647323,Đỗ Thị Mai,Sales,null
+603405,Đỗ Ngọc Tâm,Procurement,null
+974569,Ngô Thị Vy,Customer Service,null
+345978,Dương Kim Hiếu,Human Resources,null
+886930,Lý Thị Hải,Research & Development,null
+574444,Nguyễn Thanh Tuấn,Administration,null
+361875,Hồ Minh Quân,Logistics,null
+738376,Vũ Anh Thủy,Procurement,null
+546519,Hoàng Kim Đạt,Legal & Compliance,null
+599277,Hồ Xuân Kiên,Sales,null
+312419,Phan Hữu Long,Human Resources,null
+422920,Dương Xuân Giang,Information Technology,null
+657337,Phan Văn Quang,Engineering,null
+626851,Lê Kim Cường,Customer Service,null
+686598,Huỳnh Minh Đạt,Logistics,null
+276652,Đặng Kim Quyên,Information Technology,null
+217530,Huỳnh Hữu Việt,Procurement,null
+511086,Trần Anh Việt,Administration,null
+731616,Ngô Thanh Hoa,Research & Development,null
+461995,Phan Thanh Tú,Production,4th
+612632,Phan Thu Nhung,Quality Assurance,null
+480849,Trần Hồng Khoa,Administration,null
+983175,Lý Hồng Quân,Engineering,null
+859759,Nguyễn Ngọc Hiếu,Customer Service,null
+191483,Đặng Xuân Tú,Customer Service,null
+978690,Dương Văn Em,Administration,null
+593263,Lý Thu Mạnh,Finance,null
+701565,Hoàng Đức Hà,Administration,null
+755948,Hoàng Xuân Phong,Finance,null
+652009,Dương Minh Loan,Engineering,null
+775680,Hoàng Anh Phương,Quality Assurance,null
+774683,Lê Xuân Khoa,Engineering,null
+619294,Đỗ Minh Phương,Engineering,null
+501486,Vũ Xuân An,Procurement,null
+843169,Bùi Thu My,Operations,null
+661015,Đỗ Hữu Oanh,Information Technology,null
+707774,Bùi Kim Giang,Sales,null
+204120,Vũ Thu Huy,Legal & Compliance,3rd
+804551,Dương Anh Phúc,Finance,null
+358518,Phạm Thị Nga,Administration,null
+566047,Huỳnh Minh My,Quality Assurance,null
+407807,Bùi Hữu Thắng,Quality Assurance,null
+656600,Huỳnh Hồng Trí,Legal & Compliance,null
+379929,Trần Kim Trí,Sales,null
+650505,Hoàng Kim Mai,Sales,null
+974509,Vũ Thanh Vân,Customer Service,null
+240311,Ngô Minh Quang,Engineering,null
+343720,Phạm Thị Nam,Quality Assurance,null
+711182,Đặng Xuân Mai,Logistics,null
+873132,Bùi Ngọc My,Operations,null
+467774,Huỳnh Đức Em,Sales,null
+492425,Dương Anh Thủy,Information Technology,null
+356181,Vũ Thanh Giang,Human Resources,null
+569757,Phạm Thị Thảo,Legal & Compliance,null
+107851,Huỳnh Thu Phương,Sales,null
+873576,Phạm Hồng Khoa,Engineering,null
+676811,Phạm Thanh Thắng,Research & Development,null
+515601,Hoàng Minh Vy,Marketing,null
+861093,Hoàng Xuân Hằng,Research & Development,null
+194042,Nguyễn Anh Cường,Finance,null
+389037,Hồ Hữu Phong,Operations,null
+358946,Vũ Anh Vân,Logistics,null
+687314,Trần Hồng Tú,Human Resources,null
+674535,Huỳnh Thanh Hiếu,Production,null
+466057,Đỗ Thu Hằng,Customer Service,null
+919692,Hoàng Hồng Oanh,Operations,null
+500761,Võ Đức Vân,Engineering,null
+248242,Phan Thị Mai,Operations,null
+877273,Đỗ Đức Nhung,Human Resources,null
+343080,Nguyễn Hữu Long,Production,null
+155857,Hồ Minh Hoa,Information Technology,null
+123611,Đặng Minh Phúc,Operations,null
+595000,Phan Đức Hoa,Logistics,null
+762646,Huỳnh Minh Thủy,Quality Assurance,null
+285099,Lý Thị Nhung,Quality Assurance,null
+358394,Lý Hồng Thảo,Production,null
+915475,Nguyễn Thị Huy,Finance,null
+118516,Bùi Anh Loan,Sales,null
+437309,Hồ Văn Hoa,Research & Development,null
+788105,Đỗ Kim Nga,Finance,null
+254171,Lê Minh Tú,Quality Assurance,null
+352432,Phạm Kim Oanh,Sales,null
+792389,Dương Anh Nhung,Customer Service,null
+405201,Dương Thanh Thắng,Procurement,null
+302917,Vũ Anh Trang,Administration,null
+546372,Đỗ Thanh Loan,Research & Development,null
+765363,Hồ Kim Hiếu,Information Technology,null
+687712,Dương Thu Hằng,Operations,null
+867488,Huỳnh Đức Dũng,Marketing,null
+903254,Võ Thị Yến,Sales,null
+992810,Lê Minh Phúc,Operations,null
+742813,Phan Ngọc Trang,Administration,null
+517935,Hoàng Hữu Hoa,Administration,null
+620630,Trần Kim Loan,Finance,null
+460153,Đỗ Anh Vân,Procurement,null
+855627,Phạm Anh Trang,Logistics,null
+216418,Lê Thị Quân,Quality Assurance,null
+789368,Trần Văn Huy,Logistics,null
+791548,Đặng Thanh Thảo,Administration,null
+207875,Võ Minh Trang,Production,null
+755288,Nguyễn Kim Tâm,Information Technology,null
+877788,Nguyễn Kim Khoa,Logistics,null
+536818,Đặng Thanh Quân,Customer Service,null
+844223,Vũ Ngọc Trí,Logistics,null
+533906,Nguyễn Văn Mạnh,Marketing,null
+170985,Lê Thị Vy,Administration,null
+439716,Ngô Hồng Trang,Research & Development,null
+441549,Hoàng Kim Trí,Research & Development,null
+253263,Trần Văn Nhung,Customer Service,null
+912016,Hồ Hữu Thủy,Human Resources,null
+891604,Ngô Thu Giang,Information Technology,null
+477103,Bùi Kim Thắng,Customer Service,null
+728935,Lê Kim Phương,Administration,null
+195393,Lê Hồng Quân,Finance,null
+464993,Hồ Kim Mai,Operations,null
+754752,Nguyễn Minh Trang,Research & Development,null
+789687,Bùi Thanh Hải,Information Technology,null
+270008,Bùi Minh Vân,Human Resources,null
+530256,Đỗ Hồng Thắng,Finance,null
+135044,Phan Xuân Thịnh,Quality Assurance,null
+196114,Ngô Đức Mai,Production,null
+908080,Vũ Xuân Nhung,Administration,null
+822237,Hoàng Thị Phúc,Administration,null
+977089,Lê Đức Nhung,Engineering,null
+849118,Đỗ Hồng Cường,Production,null
+362257,Vũ Kim Vân,Quality Assurance,null
+237106,Lý Thu Hoa,Customer Service,null
+288382,Trần Thu Kiên,Quality Assurance,null
+701794,Nguyễn Anh Long,Research & Development,null
+935300,Vũ Thanh Trí,Marketing,null
+618343,Nguyễn Ngọc Lan,Sales,null
+467193,Trần Thu Vân,Finance,null
+207045,Hồ Xuân Trang,Marketing,null
+541681,Ngô Ngọc Quyên,Legal & Compliance,null
+602603,Hoàng Thanh Trí,Human Resources,null
+621497,Vũ Thanh Hằng,Customer Service,null
+935850,Võ Kim Quân,Quality Assurance,null
+850126,Đỗ Văn Hải,Information Technology,null
+823361,Đặng Thu An,Research & Development,null
+370963,Hồ Thị Phương,Procurement,null
+512922,Lý Thu Phong,Quality Assurance,null
+753163,Đặng Thu Yến,Finance,null
+334092,Dương Đức Khoa,Quality Assurance,null
+791004,Vũ Xuân Bình,Production,null
+997381,Phạm Hữu Quyên,Finance,null
+857055,Huỳnh Hồng Lan,Operations,null
+131319,Hoàng Văn Kiên,Administration,null
+592078,Lý Thu Hiếu,Logistics,null
+964934,Đặng Anh Mạnh,Quality Assurance,null
+884707,Nguyễn Thu Huy,Customer Service,null
+343782,Phan Văn Việt,Information Technology,null
+243370,Lê Đức Bình,Procurement,null
+405495,Lê Đức Nam,Marketing,null
+288113,Phan Thanh Yến,Production,null
+479214,Bùi Ngọc Hùng,Engineering,4th
+169193,Phạm Xuân Vân,Information Technology,null
+673630,Phạm Xuân Quang,Sales,null
+711515,Phan Ngọc Trí,Customer Service,null
+496528,Hoàng Minh Loan,Information Technology,null
+461118,Lê Hữu Tuấn,Engineering,null
+610930,Phan Văn Đạt,Engineering,null
+685733,Hồ Hữu Loan,Human Resources,null
+941911,Võ Thị Vy,Procurement,null
+393635,Võ Minh Mạnh,Production,null
+268213,Vũ Minh Yến,Marketing,null
+613464,Dương Thị Hà,Engineering,null
+928476,Phạm Minh Giang,Legal & Compliance,null
+632731,Võ Hữu Kiên,Finance,null
+522007,Hoàng Kim Mạnh,Quality Assurance,5th
+355763,Phan Hữu Hoa,Customer Service,null
+283063,Lê Xuân Long,Finance,null
+254785,Phan Văn Mạnh,Engineering,null
+112093,Ngô Văn Quân,Information Technology,null
+940456,Bùi Ngọc Mai,Quality Assurance,null
+875959,Trần Thanh Phương,Information Technology,null
+228292,Đặng Thu Việt,Legal & Compliance,null
+358849,Vũ Hữu Hà,Production,null
+977571,Lê Minh Khánh,Quality Assurance,null
+121633,Vũ Anh Nhung,Legal & Compliance,null
+484495,Trần Kim Tâm,Human Resources,null
+604245,Nguyễn Xuân Nam,Procurement,null
+680680,Bùi Anh Thắng,Human Resources,null
+939477,Lê Văn Dũng,Quality Assurance,null
+751126,Ngô Anh Nam,Procurement,null
+896292,Lê Thị Thịnh,Marketing,null
+465972,Đỗ Thị Việt,Legal & Compliance,null
+390665,Đỗ Văn Phương,Procurement,null
+460752,Bùi Thu Loan,Operations,null
+151087,Đặng Minh Việt,Legal & Compliance,null
+284537,Bùi Kim Kiên,Procurement,null
+511903,Ngô Đức Cường,Operations,null
+746593,Đỗ Văn Cường,Human Resources,null
+868679,Trần Anh Hà,Marketing,null
+538542,Huỳnh Hữu Dũng,Logistics,2nd
+117880,Trần Ngọc Nam,Finance,null
+587411,Bùi Anh Mạnh,Finance,null
+167297,Lý Kim Mai,Information Technology,null
+654923,Võ Anh Vân,Logistics,4th
+993727,Phạm Thị Phương,Customer Service,null
+297239,Lê Minh Phương,Production,null
+991119,Lý Hồng Loan,Administration,null
+837713,Phan Thanh Hiếu,Legal & Compliance,null
+698790,Bùi Minh Sơn,Legal & Compliance,null
+634659,Hồ Thị Sơn,Production,null
+823550,Bùi Ngọc Yến,Quality Assurance,null
+812610,Phạm Anh Phúc,Legal & Compliance,null
+883365,Võ Minh Khánh,Logistics,null
+613728,Bùi Thanh Em,Human Resources,null
+913421,Trần Xuân Huy,Operations,null
+263517,Huỳnh Thu Yến,Sales,null
+770153,Võ Thanh Khánh,Finance,null
+517102,Phạm Xuân Hùng,Quality Assurance,null
+960498,Đỗ Thị Trung,Marketing,null
+354649,Bùi Hữu Đạt,Production,null
+969522,Trần Anh Linh,Customer Service,null
+323611,Võ Đức Trí,Finance,null
+277407,Vũ Ngọc Lan,Customer Service,null
+170858,Nguyễn Hữu Tuấn,Legal & Compliance,null
+998569,Nguyễn Thu Phúc,Engineering,null
+574291,Lý Minh Vân,Customer Service,null
+495508,Ngô Minh Khánh,Administration,null
+313478,Ngô Thu Mai,Quality Assurance,null
+539133,Trần Thị Nga,Administration,null
+201356,Huỳnh Thanh Phúc,Information Technology,null
+576861,Lý Thị Hoa,Logistics,null
+192389,Đặng Hữu Giang,Information Technology,null
+616440,Huỳnh Đức Kiên,Human Resources,null
+477467,Hồ Đức Giang,Information Technology,null
+397941,Vũ Văn Kiên,Legal & Compliance,null
+634392,Lý Hồng Hà,Sales,null
+611963,Huỳnh Anh Long,Quality Assurance,null
+385388,Nguyễn Minh Thắng,Legal & Compliance,null
+782735,Huỳnh Kim Nga,Administration,null
+730680,Ngô Anh Tú,Administration,null
+585032,Phạm Hữu Trí,Research & Development,null
+337854,Phạm Hữu Tâm,Engineering,null
+362440,Hoàng Xuân An,Sales,null
+199151,Hồ Đức Trang,Legal & Compliance,null
+782327,Phan Kim Quyên,Production,null
+492236,Hoàng Văn Sơn,Production,null
+925132,Phạm Thu Em,Marketing,null
+819501,Hoàng Anh Bình,Information Technology,5th
+467717,Lý Thu Hải,Research & Development,null
+240157,Phan Đức Oanh,Information Technology,null
+765842,Phạm Ngọc Hoa,Customer Service,null
+454513,Nguyễn Ngọc My,Operations,null
+365231,Bùi Thị Tâm,Customer Service,null
+886096,Nguyễn Thu Mai,Quality Assurance,null
+609504,Trần Hồng Quân,Procurement,null
+679955,Phan Anh Yến,Operations,null
+972911,Lý Anh Vân,Operations,null
+305276,Trần Hồng Dũng,Procurement,null
+398751,Đỗ Xuân Hằng,Sales,null
+651343,Huỳnh Hồng My,Customer Service,null
+132708,Trần Ngọc Vy,Procurement,null
+172104,Hoàng Thị Long,Research & Development,null
+941737,Dương Xuân Em,Sales,null
+276667,Đặng Ngọc Tú,Customer Service,null
+244363,Lý Ngọc Nhung,Human Resources,null
+774995,Bùi Thu Quyên,Operations,null
+338692,Lê Hồng Lan,Sales,1st
+344692,Bùi Hữu Nhi,Production,2nd
+907456,Lý Anh Quang,Information Technology,null
+378547,Đỗ Thanh Trung,Sales,null
+253926,Đặng Thanh Khoa,Procurement,null
+610850,Đỗ Đức Oanh,Finance,null
+776061,Phạm Thu Tú,Legal & Compliance,null
+175657,Phạm Ngọc Quang,Customer Service,null
+246151,Võ Kim Giang,Production,3rd
+108694,Đỗ Kim Hải,Administration,null
+313835,Huỳnh Thanh Khánh,Administration,null
+323286,Hồ Hữu Nam,Finance,null
+562999,Nguyễn Ngọc Oanh,Logistics,null
+884762,Phan Ngọc Phương,Human Resources,null
+986420,Võ Hữu Vân,Customer Service,null
+660204,Lý Kim Oanh,Information Technology,null
+344647,Bùi Văn My,Human Resources,null
+631585,Hồ Xuân Quang,Administration,null
+670806,Đỗ Thu Sơn,Production,null
+598060,Phan Anh Quyên,Sales,null
+290841,Huỳnh Xuân Trí,Administration,null
+435763,Đỗ Thu Dũng,Legal & Compliance,null
+395211,Hồ Thanh Mai,Information Technology,null
+800587,Trần Thu Em,Marketing,null
+149790,Ngô Văn Hoa,Information Technology,null
+369535,Đặng Minh Tâm,Finance,null
+619073,Dương Đức Hoa,Administration,null
+183475,Lý Thị Hiếu,Marketing,null
+851703,Ngô Anh Phong,Research & Development,null
+527577,Hoàng Minh My,Logistics,null
+438248,Phạm Thu Việt,Quality Assurance,null
+233265,Bùi Thị Hiếu,Engineering,null
+285475,Phan Minh Phương,Marketing,null
+197044,Võ Hữu Quân,Operations,null
+970535,Bùi Anh Hoa,Engineering,null
+922907,Đỗ Hồng Quang,Finance,null
+869169,Đặng Anh Lan,Marketing,null
+647570,Nguyễn Thị Thắng,Engineering,null
+888092,Hồ Kim Thắng,Marketing,null
+509777,Hoàng Thị Tú,Information Technology,null
+199391,Đỗ Minh An,Operations,null
+483614,Phạm Hữu Hoa,Research & Development,null
+404003,Võ Thanh Hà,Quality Assurance,null
+987334,Nguyễn Hữu My,Customer Service,null
+137669,Dương Hồng Quân,Engineering,null
+375157,Đặng Thu My,Engineering,null
+853577,Võ Hữu Tuấn,Production,null
+446548,Phan Xuân Quyên,Engineering,null
+393746,Bùi Kim Linh,Operations,null
+872345,Lý Hồng Nhi,Research & Development,null
+497374,Bùi Thu Nga,Production,null
+489039,Bùi Văn Sơn,Finance,null
+106732,Đặng Minh Mạnh,Production,null
+878147,Huỳnh Hồng Khoa,Procurement,null
+717593,Lê Văn Khánh,Production,null
+647633,Lê Ngọc Loan,Engineering,null
+952102,Hoàng Hồng Phong,Procurement,null
+131083,Đặng Thu Oanh,Production,null
+946308,Lý Anh Nam,Customer Service,null
+261843,Ngô Đức Hiếu,Legal & Compliance,null
+980611,Bùi Văn Hải,Administration,null
+180070,Nguyễn Thu My,Information Technology,null
+955831,Dương Kim Khoa,Finance,null
+587561,Huỳnh Anh Mai,Marketing,null
+983293,Đặng Thị My,Legal & Compliance,null
+512718,Vũ Thị Phong,Legal & Compliance,null
+867685,Lê Hồng Phúc,Administration,null
+851613,Phan Thị Hùng,Human Resources,null
+693754,Đặng Anh Loan,Production,null
+167310,Hồ Hồng Giang,Marketing,null
+550935,Huỳnh Ngọc Loan,Production,null
+148616,Đỗ Minh Trang,Research & Development,null
+199189,Nguyễn Văn Loan,Legal & Compliance,null
+781351,Võ Minh Phúc,Quality Assurance,null
+962518,Ngô Hồng Hùng,Procurement,null
+488708,Đặng Văn Bình,Procurement,null
+972032,Phan Văn Quyên,Operations,null
+497090,Phạm Văn Nam,Procurement,null
+229118,Dương Đức Hiếu,Logistics,null
+382900,Dương Hồng Đạt,Finance,null
+100651,Phan Minh Dũng,Human Resources,null
+360370,Ngô Ngọc Hải,Customer Service,null
+947004,Lý Ngọc Quân,Human Resources,null
+197253,Nguyễn Hồng Vy,Procurement,null
+359058,Dương Thị Phương,Research & Development,null
+741199,Ngô Hồng Kiên,Research & Development,null
+960433,Bùi Hữu Vy,Finance,null
+909821,Dương Minh Cường,Engineering,null
+861382,Vũ Ngọc Oanh,Production,null
+366680,Trần Thu Phúc,Marketing,null
+292049,Lê Anh Tâm,Human Resources,null
+494687,Hồ Thanh Quân,Logistics,null
+155867,Đỗ Đức Nga,Logistics,3rd
+310624,Võ Kim Hằng,Production,null
+403439,Dương Đức Nhung,Legal & Compliance,null
+306299,Đặng Minh Trí,Information Technology,null
+939305,Nguyễn Xuân Quân,Production,null
+841719,Nguyễn Thu Giang,Logistics,null
+154612,Trần Thu Tú,Engineering,null
+543952,Ngô Anh Quân,Procurement,null
+884072,Lý Xuân Hoa,Sales,null
+148735,Đỗ Ngọc Tuấn,Customer Service,null
+243912,Trần Thị Nam,Engineering,null
+478551,Phạm Anh Lan,Sales,null
+775113,Võ Hữu Trung,Information Technology,null

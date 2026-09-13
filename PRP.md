@@ -1,7 +1,7 @@
 # PRP — INSEE Lucky Draw App
 
-**Version:** 1.2.0
-**Status:** Active development
+**Version:** 1.2.1
+**Status:** Active development — live for stakeholder review
 **Last updated:** 13-Sep-2026
 
 > Product Requirements Prompt for a single-file, offline, host-controlled lucky draw web app
@@ -22,6 +22,7 @@
 | 1.1.0 | 11-Sep-2026 | Final Results screen shows winners only (grouped by round), not the full roster | [features/001-winners-only-final-recap.md](features/001-winners-only-final-recap.md) |
 | 1.1.0 | 11-Sep-2026 | Added configurable rolling/winner sound effects (Web Audio API, no bundled files) | [features/002-rolling-sound-effects.md](features/002-rolling-sound-effects.md) |
 | 1.2.0 | 13-Sep-2026 | Default prize catalogue (real names + photos) and preloaded 500-row demo participant list, for hosting the app for customer/stakeholder review | [features/003-default-prize-catalogue-and-demo-data.md](features/003-default-prize-catalogue-and-demo-data.md) |
+| 1.2.1 | 13-Sep-2026 | Pushed to GitHub (`joeggggg/lucky-draw-app`) and deployed via GitHub Pages; recorded live review URL in §12 | — |
 
 ## 1. Goal & Why
 
@@ -191,6 +192,8 @@ CSV/Excel download containing the original CSV columns (`staffId, fullName, depa
   - Feature specs: `features\` (see §13).
   - Test fixture: `stub-participants-500.csv`.
 - Docs archive / historical reference (Drive-synced, not actively edited): `G:\My Drive\tiengiap\initiatives\lucky-draw-app\`.
+- Git remote: [github.com/joeggggg/lucky-draw-app](https://github.com/joeggggg/lucky-draw-app) (`main` branch).
+- **Live review URL (GitHub Pages, deployed from `main` root):** https://joeggggg.github.io/lucky-draw-app/
 
 ## 13. Feature process (going forward)
 

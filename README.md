@@ -1,4 +1,4 @@
-# INSEE Lucky Draw
+# Lucky Draw
 
 A big-screen lucky draw for company events. The host runs every step from one laptop, and the
 audience watches the projector. It works offline in a browser, with nothing to install.
@@ -90,5 +90,5 @@ publishes to the live demo.
 ## License
 
 Copyright © 2026 joeggggg. All rights reserved. You're welcome to view the code, but please ask
-before using or copying it. The INSEE logo and product photos belong to their respective owners.
+before using or copying it. Product names and photos belong to their respective owners.
 See [LICENSE](LICENSE).

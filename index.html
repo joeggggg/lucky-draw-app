@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INSEE Lucky Draw</title>
+<title>Lucky Draw</title>
+<link rel="icon" type="image/png" href="assets/logo-party-eagle.png">
 <style>
   :root{
     --red:#E2231A;
@@ -33,7 +34,7 @@
     background: rgba(0,0,0,0.35);
     border-bottom: 2px solid var(--red);
   }
-  .topbar .logo{ height:36px; }
+  .topbar .logo{ height:52px; margin:-0.35rem 0; }
   .topbar-title{ font-weight:700; font-size:1.1rem; letter-spacing:0.03em; }
 
   .screen{ flex:1; display:flex; flex-direction:column; align-items:center; padding:2rem 1.25rem; gap:1.25rem; }
@@ -176,7 +177,7 @@
   // ============================================================
   const CONFIG = {
     brand: {
-      logo: 'assets/logo-insee-compressed.jpg',
+      logo: 'assets/logo-party-eagle.png',
     },
     animation: {
       rollDurationMs: 3000,   // time until the last (rightmost) place locks
@@ -622,7 +623,7 @@
     const roundLabel = (state.screen !== 'setup' && state.rounds[state.currentRoundIndex])
       ? ' — ' + escapeHtml(state.rounds[state.currentRoundIndex].label) : '';
     return `<header class="topbar">
-      <img src="${CONFIG.brand.logo}" alt="INSEE" class="logo" onerror="this.style.display='none'">
+      <img src="${CONFIG.brand.logo}" alt="" class="logo" onerror="this.style.display='none'">
       <div class="topbar-title">Lucky Draw${roundLabel}</div>
     </header>`;
   }

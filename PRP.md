@@ -1,11 +1,11 @@
-# PRP — INSEE Lucky Draw App
+# PRP — Lucky Draw App
 
-**Version:** 1.3.1
+**Version:** 1.3.2
 **Status:** Active development — live for stakeholder review
 **Last updated:** 30-Dec-2026
 
 > Product Requirements Prompt for a single-file, offline, host-controlled lucky draw web app
-> for INSEE Cement Vietnam's year-end party. This is the source of truth before implementation
+> for a company year-end party. This is the source of truth before implementation
 > starts — any change in scope updates this file first.
 >
 > **Versioning**: this PRP is versioned (semver-ish: MAJOR.MINOR.PATCH). Bump MINOR for a new
@@ -26,6 +26,7 @@
 | 1.3.0 | 30-Dec-2026 | Roll animation locks the staff ID one place at a time, left to right; default roll duration 2.5s → 3s; Undo hidden mid-roll | [features/004-place-by-place-digit-reveal.md](features/004-place-by-place-digit-reveal.md) |
 | 1.3.0 | 30-Dec-2026 | Sidebar listing claimed prizes and winners' names throughout the show | [features/005-claimed-prizes-sidebar.md](features/005-claimed-prizes-sidebar.md) |
 | 1.3.1 | 30-Dec-2026 | Fixes: a round with 0 slots no longer draws a winner; an invalid CSV no longer clears the loaded participant list | — |
+| 1.3.2 | 30-Dec-2026 | Neutral rebrand: new party eagle logo and browser icon, company name and logos removed | — |
 
 ## 1. Goal & Why
 
@@ -55,7 +56,7 @@ shared screen).
 - CSV import of checked-in participants (`staffId, fullName, department`).
 - 5 configurable prize rounds (default: 5th→5 slots, 4th→4, 3rd→3, 2nd→2, 1st→1), each with a
   name and prize image, editable without touching app logic. Ships pre-populated with the real
-  INSEE prize catalogue and photos (see [features/003](features/003-default-prize-catalogue-and-demo-data.md)).
+  default prize catalogue and photos (see [features/003](features/003-default-prize-catalogue-and-demo-data.md)).
 - Ships with a preloaded 500-row demo participant list (clearly marked as demo data) so the app
   is immediately explorable when hosted for review — a real CSV upload fully replaces it.
 - One-at-a-time roll animation per slot: every place of the staff ID spins, then locks left to
@@ -66,7 +67,7 @@ shared screen).
 - No-show elimination rule (§5).
 - No-repeat-winner rule: once claimed, a `staffId` is removed from every future round's pool.
 - CSV/Excel export of the full original roster + a `claimedPrize` column for P&C.
-- INSEE branding: red/white theme, `assets/` logo, swappable background.
+- Neutral branding: red/white theme, party eagle logo in `assets/`, swappable background.
 
 ### Out of scope
 - Any network/live-sync feature (no QR code, no per-phone participation, no multi-device sync).
@@ -190,13 +191,13 @@ CSV/Excel download containing the original CSV columns (`staffId, fullName, depa
 - [ ] Undo reverses exactly the last action.
 - [ ] Export produces a CSV with all participants plus `claimedPrize` and `finalStatus`.
 - [ ] App opens and runs from a double-clicked local HTML file with no server and no internet.
-- [ ] INSEE logo/branding renders correctly from `assets/`.
+- [ ] Party eagle logo renders correctly from `assets/`.
 
 ## 12. File locations
 
 - Canonical dev copy (code + specs, git-tracked): `E:\local\lucky-draw-app\`
   - Code: `index.html` (single file).
-  - Brand/prize assets: `assets\` (INSEE logo + prize images).
+  - Brand/prize assets: `assets\` (party eagle logo + prize images).
   - This PRP: `PRP.md`.
   - Feature specs: `features\` (see §13).
   - Test fixture: `stub-participants-500.csv`.

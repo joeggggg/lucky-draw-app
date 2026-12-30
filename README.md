@@ -86,3 +86,9 @@ script in `index.html`.
 Write a spec from [`features/_TEMPLATE.md`](features/_TEMPLATE.md) before building a feature, then
 update the changelog in [`PRP.md`](PRP.md). The full process is in PRP §13. Merging to `main`
 publishes to the live demo.
+
+## License
+
+Copyright © 2026 joeggggg. All rights reserved. You're welcome to view the code, but please ask
+before using or copying it. The INSEE logo and product photos belong to their respective owners.
+See [LICENSE](LICENSE).

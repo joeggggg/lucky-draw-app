@@ -82,11 +82,26 @@
   .top-row{ display:flex; justify-content:space-between; width:100%; max-width:900px; }
 
   .draw-center{ display:flex; flex-direction:column; align-items:center; gap:1rem; min-height:220px; justify-content:center; }
+  /* One cell per place of the staff ID; --places is set inline so long IDs shrink to fit. */
   .roll-display{
-    font-family:"Consolas","Courier New",monospace; font-size:5rem; font-weight:800;
-    letter-spacing:0.12em; color:var(--white);
+    display:flex; justify-content:center; gap:0.1em;
+    font-family:"Consolas","Courier New",monospace; font-weight:800; color:var(--white);
+    font-size:min(5.5rem, calc(58vw / var(--places, 6)));
   }
-  .rolling{ animation: glitchFlicker 0.12s infinite; text-shadow:3px 0 var(--red), -3px 0 rgba(255,255,255,0.6); }
+  .reel{
+    display:flex; align-items:center; justify-content:center; width:0.9em; height:1.3em;
+    border-radius:0.12em; border:2px solid var(--red); overflow:hidden;
+    background:linear-gradient(180deg, #4a1010 0%, #2a0b0b 49%, #1c0606 51%, #3a0d0d 100%);
+  }
+  .reel.blank{ opacity:0.3; }
+  .reel.spinning{ border-color:var(--border); }
+  .reel.spinning span{ animation:glitchFlicker 0.12s infinite, reelFlip 0.14s infinite linear; opacity:0.85; text-shadow:3px 0 var(--red), -3px 0 rgba(255,255,255,0.6); }
+  .reel.just-locked{ animation:reelLock 0.3s ease-out; }
+  @keyframes reelFlip{ from{ translate:0 -35%; } to{ translate:0 35%; } }
+  @keyframes reelLock{
+    0%{ transform:scale(1.18); background:var(--red); box-shadow:0 0 30px var(--red); }
+    100%{ transform:scale(1); }
+  }
   @keyframes glitchFlicker{
     0%,100%{ transform:translate(0,0); opacity:1; }
     20%{ transform:translate(-3px,2px); opacity:0.85; }
@@ -106,7 +121,24 @@
   .winner-banner{ font-size:1.6rem; color:var(--red); font-weight:800; text-shadow:0 0 20px rgba(226,35,26,0.9); animation:pulse 0.8s infinite alternate; }
   @keyframes pulse{ from{ transform:scale(1); } to{ transform:scale(1.06); } }
 
-  .winners-so-far{ color:var(--muted); max-width:700px; }
+  .show-layout{ flex:1; display:flex; }
+  .show-layout .screen{ min-width:0; }
+  /* The panel is absolutely positioned so a long winner list scrolls instead of growing the page. */
+  .claimed-sidebar{ position:relative; flex:none; width:clamp(260px, 26vw, 420px); background:rgba(0,0,0,0.35); border-left:2px solid var(--red); }
+  .claimed-panel{ position:absolute; inset:0; overflow-y:auto; padding:1.25rem 1rem; }
+  .claimed-panel h2{ display:flex; justify-content:space-between; margin:0 0 1rem; font-size:1.25rem; }
+  .claimed-total{ background:var(--red); border-radius:999px; padding:0 0.7rem; }
+  .claimed-group{ margin-bottom:1.25rem; }
+  .claimed-prize{ display:flex; align-items:center; gap:0.6rem; margin-bottom:0.5rem; }
+  .claimed-prize img{ width:44px; height:44px; object-fit:contain; background:var(--white); border-radius:6px; flex:none; }
+  .claimed-prize-text{ flex:1; min-width:0; font-weight:700; }
+  .claimed-prize-text small{ display:block; font-weight:400; color:var(--muted); }
+  .claimed-count{ color:var(--muted); font-size:0.9rem; white-space:nowrap; }
+  .claimed-names{ list-style:none; margin:0; padding:0; }
+  .claimed-names li{ display:flex; justify-content:space-between; align-items:baseline; gap:0.6rem; padding:0.45rem 0.7rem; margin-bottom:0.3rem; border-radius:8px; background:rgba(255,255,255,0.07); font-size:1.1rem; font-weight:600; overflow-wrap:anywhere; }
+  .claimed-names li .cid{ flex:none; font-family:monospace; font-weight:400; font-size:0.9rem; color:var(--muted); }
+  .claimed-names li.latest{ background:var(--red); }
+  .claimed-names li.latest .cid{ color:var(--white); }
   .winner-list{ list-style:none; padding:0; margin:0; max-width:600px; width:100%; }
   .winner-list li{ padding:0.5rem 0.75rem; background:rgba(255,255,255,0.06); border-radius:8px; margin-bottom:0.4rem; text-align:left; }
   .winner-list li .wid{ font-family:monospace; color:var(--red); margin-right:0.6rem; }
@@ -120,9 +152,17 @@
 
   .final-round-block{ width:100%; max-width:600px; margin-bottom:0.75rem; }
 
+  @media (max-width:900px){
+    .show-layout{ flex-direction:column; }
+    .claimed-sidebar{ width:100%; border-left:none; border-top:2px solid var(--red); }
+    .claimed-panel{ position:static; }
+    .roll-display{ font-size:min(5.5rem, calc(76vw / var(--places, 6))); }
+  }
   @media (max-width:600px){
-    .roll-display{ font-size:3rem; }
     .prize-title{ font-size:1.7rem; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reel, .reel.spinning span{ animation:none !important; }
   }
 </style>
 </head>
@@ -139,7 +179,7 @@
       logo: 'assets/logo-insee-compressed.jpg',
     },
     animation: {
-      rollDurationMs: 2500,   // total time the digits spin before revealing
+      rollDurationMs: 3000,   // time until the last (rightmost) place locks
       tickIntervalMs: 70,     // how often the glitching digits change
     },
     sound: {
@@ -204,11 +244,6 @@
   function escapeHtml(s){
     return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
-  function randomDigits(len){
-    let s='';
-    for(let i=0;i<len;i++) s += Math.floor(Math.random()*10);
-    return s;
-  }
   function normalizeHeader(s){ return s.trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' '); }
 
   // ============================================================
@@ -241,6 +276,7 @@
     osc.stop(t + duration + 0.02);
   }
   function playTick(){ playTone(700 + Math.random() * 300, 0, 0.06, 'square', 0.18); }
+  function playLock(){ playTone(220, 0, 0.12, 'triangle', 0.35); }
   function playReveal(){ playTone(440, 0, 0.15, 'sine', 0.25); playTone(880, 0.05, 0.2, 'sine', 0.2); }
   function playWinChime(){
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => playTone(freq, i * 0.12, 0.5, 'triangle', 0.22));
@@ -381,7 +417,34 @@
     render();
   }
 
+  // ---- Reels: one per place of the staff ID, locking left to right ----
+  // Shorter IDs are right-aligned so ones/tens/hundreds line up. Padding is a blank, never
+  // a zero: "42" and "0042" may be different staff IDs.
+  function getReelCount(){
+    return state.participants.reduce((max, p) => Math.max(max, Array.from(p.staffId).length), 1);
+  }
+  function toPlaces(staffId, count){
+    const chars = Array.from(staffId);
+    return [...Array(Math.max(0, count - chars.length)).fill(' '), ...chars];
+  }
+  // What each place may spin through: all digits if any ID has a digit there, plus whatever
+  // else occurs there. A prefix shared by every ID therefore stands still.
+  function buildReelCharsets(count){
+    const sets = Array.from({ length: count }, () => new Set());
+    state.participants.forEach(p => toPlaces(p.staffId, count).forEach((ch, i) => sets[i].add(ch)));
+    return sets.map(set => {
+      if ([...set].some(ch => /[0-9]/.test(ch))) for (const d of '0123456789') set.add(d);
+      return [...set];
+    });
+  }
+  function randomFrom(list){ return list[Math.floor(Math.random() * list.length)]; }
+  // Time (ms) at which each place locks; gaps widen so the last place takes longest.
+  function reelLockTimes(count, duration){
+    return Array.from({ length: count }, (_, i) => duration * (0.2 + 0.8 * Math.pow((i + 1) / count, 1.4)));
+  }
+
   function rollSlot(){
+    if (state.drawPhase !== 'idle') return;
     const pool = getActivePool();
     if (!pool.length){ state.poolExhausted = true; render(); return; }
     state.poolExhausted = false;
@@ -391,24 +454,39 @@
     ensureAudioCtx(); // must be created synchronously inside this click handler for autoplay policy
     render();
 
-    const idLen = Math.max(3, ...state.participants.map(p => p.staffId.length));
-    const maxTicks = Math.max(1, Math.round(CONFIG.animation.rollDurationMs / CONFIG.animation.tickIntervalMs));
-    let ticks = 0;
+    const target = toPlaces(winner.staffId, getReelCount());
+    const charsets = buildReelCharsets(target.length);
+    const lockTimes = reelLockTimes(target.length, CONFIG.animation.rollDurationMs);
+    const startedAt = performance.now();
+    let locked = 0;
     clearInterval(state.rollTimer);
-    state.rollTimer = setInterval(() => {
-      ticks++;
-      const el = document.getElementById('rollDisplay');
-      if (el) el.textContent = randomDigits(idLen);
-      playTick();
-      if (ticks >= maxTicks){
+
+    const tick = () => {
+      const elapsed = performance.now() - startedAt;
+      const cells = document.querySelectorAll('#rollDisplay .reel');
+      const lockedBefore = locked;
+      while (locked < target.length && elapsed >= lockTimes[locked]){
+        const cell = cells[locked];
+        cell.firstElementChild.textContent = target[locked];
+        cell.className = 'reel just-locked' + (target[locked] === ' ' ? ' blank' : '');
+        locked++;
+      }
+      if (locked === target.length){
         clearInterval(state.rollTimer);
         state.candidate = state.pendingWinner;
         state.pendingWinner = null;
         state.drawPhase = 'revealed';
+        playLock();
         playReveal();
         render();
+        return;
       }
-    }, CONFIG.animation.tickIntervalMs);
+      for (let i = locked; i < target.length; i++) cells[i].firstElementChild.textContent = randomFrom(charsets[i]);
+      if (locked > lockedBefore) playLock();
+      playTick();
+    };
+    tick();
+    state.rollTimer = setInterval(tick, CONFIG.animation.tickIntervalMs);
   }
 
   function snapshotForUndo(){
@@ -589,7 +667,7 @@
         <h2>3. Roll Animation Speed</h2>
         <label>Duration per roll (ms):
           <input type="number" min="500" step="100" value="${CONFIG.animation.rollDurationMs}"
-            oninput="CONFIG.animation.rollDurationMs = Math.max(500, parseInt(this.value,10) || 2500)">
+            oninput="CONFIG.animation.rollDurationMs = Math.max(500, parseInt(this.value,10) || 3000)">
         </label>
       </section>
 
@@ -631,10 +709,43 @@
     </main>`;
   }
 
-  function renderRoundWinnersSoFar(){
-    const list = state.roundWinners[state.currentRoundIndex];
-    if (!list.length) return '';
-    return `<div class="winners-so-far"><strong>Confirmed so far:</strong> ${list.map(w => escapeHtml(w.fullName)).join(', ')}</div>`;
+  // Everyone with a confirmed prize, newest first. Derived from roundWinners, so undo just works.
+  function renderClaimedSidebar(){
+    const total = state.roundWinners.reduce((sum, list) => sum + list.length, 0);
+    const celebrating = state.screen === 'draw' && state.drawPhase === 'wonPause';
+    const groups = state.rounds.map((round, idx) => {
+      const winners = state.roundWinners[idx] || [];
+      if (!winners.length) return '';
+      const names = winners.map((w, i) => {
+        const latest = celebrating && idx === state.currentRoundIndex && i === winners.length - 1;
+        return `<li class="${latest ? 'latest' : ''}"><span>${escapeHtml(w.fullName)}</span><span class="cid">${escapeHtml(w.staffId)}</span></li>`;
+      }).reverse().join('');
+      return `
+        <section class="claimed-group">
+          <div class="claimed-prize">
+            ${round.prizeImage ? `<img src="${round.prizeImage}" alt="">` : ''}
+            <div class="claimed-prize-text">${escapeHtml(round.label)}${round.desc ? `<small>${escapeHtml(round.desc)}</small>` : ''}</div>
+            <span class="claimed-count">${winners.length} / ${round.slots}</span>
+          </div>
+          <ul class="claimed-names">${names}</ul>
+        </section>`;
+    }).reverse().join('');
+    return `
+    <aside class="claimed-sidebar" aria-label="Claimed prizes">
+      <div class="claimed-panel">
+        <h2>🎁 Claimed Prizes <span class="claimed-total">${total}</span></h2>
+        ${groups || '<p class="muted">No prizes claimed yet.</p>'}
+      </div>
+    </aside>`;
+  }
+
+  // staffId = null renders spinning reels, which rollSlot() then drives.
+  function renderReels(staffId){
+    const count = getReelCount();
+    const cells = staffId === null
+      ? '<span class="reel spinning"><span></span></span>'.repeat(count)
+      : toPlaces(staffId, count).map(ch => `<span class="reel${ch === ' ' ? ' blank' : ''}"><span>${escapeHtml(ch)}</span></span>`).join('');
+    return `<div id="rollDisplay" class="roll-display" style="--places:${count}" role="img" aria-label="${staffId === null ? 'Drawing…' : escapeHtml(staffId)}">${cells}</div>`;
   }
 
   function renderDraw(){
@@ -647,13 +758,13 @@
     } else if (state.drawPhase === 'idle'){
       center = `<button class="btn-primary btn-large" onclick="rollSlot()">🎲 Roll</button>`;
     } else if (state.drawPhase === 'rolling'){
-      center = `<div id="rollDisplay" class="roll-display rolling">000</div>
+      center = `${renderReels(null)}
         <div class="skeleton" style="width:60%;margin:0 auto;"></div>
         <div class="skeleton" style="width:40%;margin:0 auto;"></div>`;
     } else if (state.drawPhase === 'revealed'){
       const c = state.candidate;
       center = `
-        <div class="roll-display">${escapeHtml(c.staffId)}</div>
+        ${renderReels(c.staffId)}
         <div class="candidate-name">${escapeHtml(c.fullName)}</div>
         <div class="candidate-dept">${escapeHtml(c.department)}</div>
         <div class="action-row">
@@ -664,7 +775,7 @@
       const w = state.roundWinners[state.currentRoundIndex][wonCount-1];
       center = `
         <div class="winner-banner">🎉 WINNER!</div>
-        <div class="roll-display">${escapeHtml(w.staffId)}</div>
+        ${renderReels(w.staffId)}
         <div class="candidate-name">${escapeHtml(w.fullName)}</div>
         <div class="candidate-dept">${escapeHtml(w.department)}</div>
         <button class="btn-primary btn-large" onclick="continueAfterWin()">▶ Continue</button>`;
@@ -674,11 +785,10 @@
     <main class="screen stage">
       <div class="top-row">
         ${state.currentRoundIndex > 0 && state.drawPhase !== 'rolling' ? `<button class="btn-ghost" onclick="viewHistory(${state.currentRoundIndex-1})">⏪ Previous Rounds</button>` : '<span></span>'}
-        ${state.lastAction ? `<button class="btn-ghost" onclick="undoLast()">↩ Undo</button>` : '<span></span>'}
+        ${state.lastAction && state.drawPhase !== 'rolling' ? `<button class="btn-ghost" onclick="undoLast()">↩ Undo</button>` : '<span></span>'}
       </div>
       <div class="round-order">${escapeHtml(round.label)} — Winner ${displayedWinnerNo} of ${round.slots}</div>
       <div class="draw-center">${center}</div>
-      ${renderRoundWinnersSoFar()}
       ${renderStatsBar()}
     </main>`;
   }
@@ -744,7 +854,8 @@
       case 'historyRecap': body = renderRecap(true); break;
       case 'final': body = renderFinal(); break;
     }
-    app.innerHTML = renderTopBar() + body;
+    const withSidebar = ['roundIntro','draw','roundRecap','historyRecap'].includes(state.screen);
+    app.innerHTML = renderTopBar() + (withSidebar ? `<div class="show-layout">${body}${renderClaimedSidebar()}</div>` : body);
   }
 
   render();

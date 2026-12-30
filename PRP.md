@@ -1,8 +1,8 @@
 # PRP — INSEE Lucky Draw App
 
-**Version:** 1.2.1
+**Version:** 1.3.0
 **Status:** Active development — live for stakeholder review
-**Last updated:** 13-Sep-2026
+**Last updated:** 30-Dec-2026
 
 > Product Requirements Prompt for a single-file, offline, host-controlled lucky draw web app
 > for INSEE Cement Vietnam's year-end party. This is the source of truth before implementation
@@ -23,6 +23,8 @@
 | 1.1.0 | 11-Sep-2026 | Added configurable rolling/winner sound effects (Web Audio API, no bundled files) | [features/002-rolling-sound-effects.md](features/002-rolling-sound-effects.md) |
 | 1.2.0 | 13-Sep-2026 | Default prize catalogue (real names + photos) and preloaded 500-row demo participant list, for hosting the app for customer/stakeholder review | [features/003-default-prize-catalogue-and-demo-data.md](features/003-default-prize-catalogue-and-demo-data.md) |
 | 1.2.1 | 13-Sep-2026 | Pushed to GitHub (`joeggggg/lucky-draw-app`) and deployed via GitHub Pages; recorded live review URL in §12 | — |
+| 1.3.0 | 30-Dec-2026 | Roll animation locks the staff ID one place at a time, left to right; default roll duration 2.5s → 3s; Undo hidden mid-roll | [features/004-place-by-place-digit-reveal.md](features/004-place-by-place-digit-reveal.md) |
+| 1.3.0 | 30-Dec-2026 | Sidebar listing claimed prizes and winners' names throughout the show | [features/005-claimed-prizes-sidebar.md](features/005-claimed-prizes-sidebar.md) |
 
 ## 1. Goal & Why
 
@@ -55,7 +57,9 @@ shared screen).
   INSEE prize catalogue and photos (see [features/003](features/003-default-prize-catalogue-and-demo-data.md)).
 - Ships with a preloaded 500-row demo participant list (clearly marked as demo data) so the app
   is immediately explorable when hosted for review — a real CSV upload fully replaces it.
-- One-at-a-time roll animation (digit-glitch / number-scramble style) per slot.
+- One-at-a-time roll animation per slot: every place of the staff ID spins, then locks left to
+  right (thousands → hundreds → tens → ones).
+- Sidebar of claimed prizes with winners' names, visible throughout the show.
 - Host controls: Roll → Confirm Claimed / Re-roll (Absent) → Next Round → Previous Round
   (read-only recap) → Undo last action (mis-click safety valve) → Reset / New Event.
 - No-show elimination rule (§5).
@@ -88,7 +92,7 @@ not eliminated.
 
 Per slot within a round:
 1. Host clicks **Roll** → animation plays → one random `staffId` drawn from the current round's
-   live pool → reveal name + department + staffId.
+   live pool → staffId locks place by place, left to right → reveal name + department.
 2. Host clicks one of:
    - **Confirm Claimed** → `claimedPrize = <round name>`, `status = claimed`, removed from the
      pool for all remaining rounds → advance to next slot.
@@ -134,14 +138,17 @@ timing/style, sound effect toggle + volume.
    config (defaults pre-filled, editable) → "Start Show".
 2. **Round intro**: shows prize name + image + slot count for the upcoming round ("5th Prize —
    5 winners").
-3. **Draw screen**: big rolling/glitching number+name display, with a synchronized rolling
-   sound effect (host-configurable on/off + volume) → settles on a candidate with a reveal
-   sting → Confirm / Re-roll buttons appear → running tally of slots filled this round.
+3. **Draw screen**: big rolling number display, one cell per place of the staff ID, with a
+   synchronized rolling sound effect (host-configurable on/off + volume) → places lock left to
+   right → name + department appear with a reveal sting once the last place locks → Confirm / Re-roll buttons appear → running tally of slots filled this round.
 4. **Round recap**: list of this round's confirmed winners before advancing.
 5. **Previous-round recap** (via Back nav): same layout, read-only, no action buttons.
 6. **Final summary** (after the last round completes): **winners only**, grouped by round —
    not the full participant list. The full roster (including non-winners) is still available
    via the **Export CSV** button, for P&C follow-up (§9).
+
+Screens 2–5 also show the **claimed prizes sidebar**: winners' names and staff IDs grouped by
+prize, newest first, updated the moment a claim is confirmed or undone.
 
 ## 8. Non-functional requirements
 
@@ -216,3 +223,5 @@ Shipped features:
 | 001 | [Winners-only final recap](features/001-winners-only-final-recap.md) | Shipped (v1.1.0) |
 | 002 | [Rolling/winner sound effects](features/002-rolling-sound-effects.md) | Shipped (v1.1.0) |
 | 003 | [Default prize catalogue & demo data](features/003-default-prize-catalogue-and-demo-data.md) | Shipped (v1.2.0) |
+| 004 | [Place-by-place digit reveal](features/004-place-by-place-digit-reveal.md) | Shipped (v1.3.0) |
+| 005 | [Claimed prizes sidebar](features/005-claimed-prizes-sidebar.md) | Shipped (v1.3.0) |

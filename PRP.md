@@ -1,6 +1,6 @@
 # PRP — INSEE Lucky Draw App
 
-**Version:** 1.3.0
+**Version:** 1.3.1
 **Status:** Active development — live for stakeholder review
 **Last updated:** 30-Dec-2026
 
@@ -25,6 +25,7 @@
 | 1.2.1 | 13-Sep-2026 | Pushed to GitHub (`joeggggg/lucky-draw-app`) and deployed via GitHub Pages; recorded live review URL in §12 | — |
 | 1.3.0 | 30-Dec-2026 | Roll animation locks the staff ID one place at a time, left to right; default roll duration 2.5s → 3s; Undo hidden mid-roll | [features/004-place-by-place-digit-reveal.md](features/004-place-by-place-digit-reveal.md) |
 | 1.3.0 | 30-Dec-2026 | Sidebar listing claimed prizes and winners' names throughout the show | [features/005-claimed-prizes-sidebar.md](features/005-claimed-prizes-sidebar.md) |
+| 1.3.1 | 30-Dec-2026 | Fixes: a round with 0 slots no longer draws a winner; an invalid CSV no longer clears the loaded participant list | — |
 
 ## 1. Goal & Why
 
@@ -100,7 +101,8 @@ Per slot within a round:
      - Strike = 1 → return to this round's pool (may be redrawn later in the same round).
      - Strike = 2 → `status = eliminated` (excluded from this round and every subsequent
        round) → draw next candidate for the same slot.
-3. Round is complete when all its slots are filled with confirmed winners.
+3. Round is complete when all its slots are filled with confirmed winners. A round with 0 slots
+   goes straight to its (empty) recap.
 4. Host may go **Next Round** (locks this round's results) or **Previous Round** (view-only
    recap — no re-draw, no state change) at any time after at least one full round is done.
 5. **Undo last action** reverses only the single most recent Confirm/Re-roll/Elimination event

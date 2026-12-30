@@ -336,6 +336,7 @@
       seen.add(staffId);
       participants.push({ staffId, fullName, department, status:'active', claimedPrize:'', roundStrikes:0 });
     }
+    if (!participants.length) throw new Error('CSV has no rows with a Staff ID.');
     const warnings = duplicates.size
       ? [`Duplicate staffId(s) ignored (first occurrence kept): ${[...duplicates].join(', ')}`]
       : [];
@@ -353,8 +354,8 @@
         state.importError = null;
         state.isDemoData = false;
       } catch (err){
-        state.importError = err.message;
-        state.participants = [];
+        // Keep whatever list was loaded before — a bad file must not wipe a good one.
+        state.importError = `${err.message} File not imported; the previous list is unchanged.`;
       }
       render();
     };
@@ -410,7 +411,8 @@
   }
 
   function beginRound(){
-    state.screen = 'draw';
+    // A round configured with 0 slots has nothing to draw.
+    state.screen = state.rounds[state.currentRoundIndex].slots > 0 ? 'draw' : 'roundRecap';
     state.drawPhase = 'idle';
     state.candidate = null;
     state.poolExhausted = false;
